@@ -154,6 +154,10 @@ export const MY_PROJECTS: Project[] = [
       "Integrated RealSense depth-based localization and hand-eye calibration.",
       "ROS 2 pipeline with a U-Net for defect segmentation and a CNN for hole/scratch classification.",
     ],
+    links: [
+      { label: "Project report (PDF)", href: "/reports/shoe-inspection-report.pdf" },
+      { label: "Code (GitHub)", href: "https://github.com/taherguerbej/shoe-inspection-ur3e" },
+    ],
     tags: [
       "ROS 2",
       "Gazebo",
@@ -251,6 +255,10 @@ export const MY_PROJECTS: Project[] = [
       "Result: the final DQN led the evaluation, with about twice the average reward of REINFORCE (307 vs 155) and twice the survival time (244 vs 128 steps).",
       "Limit: every evaluation episode still ended in a collision after 500 to 1,500 training episodes on a CPU; longer training and PPO or SAC are the next steps.",
     ],
+    links: [
+      { label: "Project report (PDF)", href: "/reports/rl-obstacle-avoidance-report.pdf" },
+      { label: "Code (GitHub)", href: "https://github.com/taherguerbej/turtlebot3-rl-obstacle-avoidance" },
+    ],
     tags: [
       "Reinforcement learning",
       "DQN / Double DQN",
@@ -298,6 +306,11 @@ export const MY_PROJECTS: Project[] = [
       "SLAM occupancy grid and CSV-based boundary refinement.",
       "Circular patrol strategy, adapted after analysing the first results.",
       "Analysis of Nav2 limitations for this task.",
+    ],
+    links: [
+      { label: "Project report (PDF)", href: "/reports/pfr-boundary-safety-report.pdf" },
+      { label: "SLAM annex (PDF)", href: "/reports/slam-mapping-report.pdf" },
+      { label: "Code (GitHub)", href: "https://github.com/taherguerbej/mobile-robot-boundary-safety" },
     ],
     tags: ["ROS 2", "Gazebo", "LiDAR", "SLAM", "Nav2", "Python"],
     accent: "from-aqua/40 to-lavender/10",

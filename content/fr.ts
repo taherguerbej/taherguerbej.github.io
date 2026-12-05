@@ -133,6 +133,8 @@ const projects: Project[] = [
   },
   {
     ...REMAIN,
+    // Report links are on the English page only for now.
+    links: undefined,
     title: "Inspection de chaussures guidée par vision avec un UR3e",
     category: "Projet de groupe · REMAIN (Interreg Sudoe)",
     team: "Équipe de 8 étudiants",
@@ -204,6 +206,8 @@ const projects: Project[] = [
   },
   {
     ...RL,
+    // Report links are on the English page only for now.
+    links: undefined,
     title: "Apprentissage par renforcement pour l'évitement d'obstacles",
     category: "Projet de cours · SIGMA Clermont",
     period: "2025",
@@ -235,6 +239,8 @@ const projects: Project[] = [
   },
   {
     ...PFR,
+    // Report links are on the English page only for now.
+    links: undefined,
     title: "Détection de frontières et commande de sécurité pour un robot mobile",
     category: "Projet PFR · simulation ROS 2",
     period: "Décembre 2025",

@@ -173,18 +173,22 @@ export const ProjectDetails: FC<ProjectDetailsProps> = ({
                 </span>
               ))}
             </div>
-            {links?.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-primary !px-4 !py-2 !text-sm"
-              >
-                <span>{link.label}</span>
-                <span aria-hidden>↗</span>
-              </a>
-            ))}
+            {links && links.length > 0 && (
+              <div className="flex flex-wrap gap-2">
+                {links.map((link) => (
+                  <a
+                    key={link.href}
+                    href={link.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-primary !px-4 !py-2 !text-sm"
+                  >
+                    <span>{link.label}</span>
+                    <span aria-hidden>↗</span>
+                  </a>
+                ))}
+              </div>
+            )}
           </div>
 
           {credits && credits.length > 0 && (
