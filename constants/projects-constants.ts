@@ -45,6 +45,14 @@ export const MY_PROJECTS: Project[] = [
     gallery: [
       {
         type: "video",
+        src: "/media/mirmi/search-reach-episode.mp4",
+        poster: "/media/mirmi/search-reach-episode.jpg",
+        alt: "Simulated dual-arm robot: the camera arm searches a scene, comes back to a stored view of a red target, then the second arm reaches it. Left: outside view. Right: wrist camera.",
+        caption:
+          "Simulation (Isaac Sim): one full episode at 2× speed. The camera arm searches, returns to the best view it stored, checks the target again, then the other arm reaches it. Left: outside view. Right: wrist camera.",
+      },
+      {
+        type: "video",
         src: "/media/mirmi/active-search.mp4",
         poster: "/media/mirmi/active-search.jpg",
         alt: "Simulated dual-arm robot: a wrist camera searches for a red ball among leaves, then the second arm reaches it.",
@@ -53,9 +61,18 @@ export const MY_PROJECTS: Project[] = [
       },
       {
         type: "image",
-        src: "/media/mirmi/dual-piper-rig.jpg",
-        alt: "Two AgileX Piper robot arms on a table inside the MIRMI lab cage.",
-        caption: "Real robots: the dual-Piper rig at MIRMI.",
+        src: "/media/mirmi/dual-piper-lab-bench.jpg",
+        alt: "The two black AgileX Piper arms side by side on a wooden bench inside the netted MIRMI lab cage, next to a potted plant and a MIRMI poster.",
+        caption:
+          "Real robots: the dual-Piper rig on its bench at MIRMI, next to the plant used as the leafy scene.",
+      },
+      {
+        type: "video",
+        src: "/media/mirmi/dual-piper-lab.mp4",
+        poster: "/media/mirmi/dual-piper-lab.jpg",
+        alt: "Phone video of the two black Piper arms on a lab bench at MIRMI, both moving at the same time.",
+        caption:
+          "Real robots (phone video): the two Piper arms moving together on the bench at MIRMI. A person in the background is blurred.",
       },
       {
         type: "video",
@@ -64,6 +81,21 @@ export const MY_PROJECTS: Project[] = [
         alt: "Simulated search where the target is hidden behind leaves, found by the camera arm and reached by the other arm.",
         caption:
           "Simulation (Isaac Sim): the target is hidden behind leaves; the camera arm finds it and the other arm reaches it.",
+      },
+      {
+        type: "image",
+        src: "/media/mirmi/perception-wrist-search-steps.jpg",
+        alt: "Four wrist-camera views in simulation: a red target partly hidden by a green leaf, the view fully blocked, the camera returning to its best view, and the target found.",
+        caption:
+          "Simulation, wrist camera: (1) target partly hidden by a leaf, (2) view fully blocked while searching, (3) returning to the best view, (4) target found and confirmed.",
+      },
+      {
+        type: "video",
+        src: "/media/mirmi/isaaclab-parallel-envs.mp4",
+        poster: "/media/mirmi/isaaclab-parallel-envs.jpg",
+        alt: "Many copies of the same simulated dual-arm scene on a grey grid floor; in each one the white arms move toward their own target, marked by small coloured axes.",
+        caption:
+          "Simulation (Isaac Lab): many copies of the scene run at once, as in PPO training (4,096 in parallel on one laptop GPU). Shown here: the trained reach policy, each copy with its own random target.",
       },
     ],
     subprojects: [
@@ -75,17 +107,80 @@ export const MY_PROJECTS: Project[] = [
           "12-DOF control-barrier-function filter for two AgileX Piper arms, running at 100 Hz.",
           "Joint-limit, table, self-collision and inter-arm collision constraints.",
           "Run on the real robots, between the learned policy and the motors.",
+          "Collision model of 17 spheres per arm, giving 289 inter-arm barriers; the filter solves for both arms in 0.13 ms per tick.",
+          "In simulation with a random policy: violating steps fell from 1,156 to 10 (of 1,200), steps inside an obstacle box from 579 to 0 (of 600), and the two arms, which collide without the filter, never collided; 99.4% of safe commands passed unchanged.",
+          "Two output modes with the same barriers: closest joint velocities (used on the rig), or closest gripper motion, which keeps the gripper within 0.2 cm of its commanded line.",
         ],
         media: {
           type: "video",
-          src: "/media/mirmi/safety-filter-off-vs-on.mp4",
-          poster: "/media/mirmi/safety-filter-off-vs-on.jpg",
-          alt: "Two simulated Piper arms side by side moving toward a red box; with the filter on, the arm stops before the box.",
+          src: "/media/mirmi/oscbf-dual-arm-off-vs-on.mp4",
+          poster: "/media/mirmi/oscbf-dual-arm-off-vs-on.jpg",
+          alt: "Two side-by-side simulations of the two Piper arms swinging toward each other with the same commands. Left, filter off: the arms hit each other, the touching links turn red and a COLLISION banner appears. Right, filter on: the arms stop short of each other and never touch.",
           caption:
-            "Simulation (Genesis): safety filter off (left) and on (right) with a box obstacle.",
+            "Simulation (PyBullet), real speed: both sides get the same sinusoidal commands with random phases, swinging the arms toward each other. Filter off (left): the arms hit each other, 3.3 s of contact in 16 s, touching links in red. Filter on (right): no contact, and the arms always stay at least 3 cm apart.",
         },
+        gallery: [
+          {
+            type: "image",
+            src: "/media/mirmi/oscbf-collision-spheres.jpg",
+            alt: "Left: one Piper arm covered in red collision spheres. Right: two Piper arms, one with blue and one with red spheres, reaching toward each other.",
+            caption:
+              "Simulation: the collision model. Left: spheres on every link of one arm. Right: both arms; every pair of spheres between the arms is a barrier.",
+          },
+          {
+            type: "image",
+            src: "/media/mirmi/oscbf-output-modes.jpg",
+            alt: "Two rows of three simulation frames: a Piper arm moves its gripper along a dashed line past a red obstacle; in the top row the gripper leaves the line, in the bottom row it stays on it.",
+            caption:
+              "Simulation: the same barriers with two objectives. Top: closest joint velocities; the gripper is pushed 12.6 cm off its line, then comes back. Bottom: closest gripper motion; the gripper stays on its line and the joints take other values.",
+          },
+        ],
         credit:
           "Built on the open-source OSCBF and CBFpy libraries by Daniel Morton and Marco Pavone (Stanford ASL, MIT licence). My part: the Piper and dual-arm models, the constraints and the deployment.",
+      },
+      {
+        title: "Perception: from the camera to the network",
+        description:
+          "A small network finds the target in the wrist camera's RGB-D image; geometry turns that pixel into a direction and a distance, and a release gate decides when the reaching arm may trust it.",
+        bullets: [
+          "Simulated twin of the ZED X wrist camera: same field of view (224 × 126 at 52.64°), mount and housing, after fixing a first version where the mount looked 90° away and the housing filled 61.6% of the image.",
+          "Labels in the camera frame, so hand-eye error stays out of the network; 5,000 simulated frames at any camera roll.",
+          "Supervised CNN (5 layers, 407 k parameters) predicts a keypoint (spatial softmax) and a confidence; the range is read from the depth image near that pixel.",
+          "1.67 mm median 3-D error, against 22.6 mm when regressing (x, y, z) directly.",
+          "Release gate for the reaching arm: confidence ≥ 0.90, target at least 20 px from the image border and no arm on the line of sight, stable for 10 frames. Precision of confident claims: 1.000 in simulation.",
+        ],
+        media: {
+          type: "video",
+          src: "/media/mirmi/perception-true-vs-estimate.mp4",
+          poster: "/media/mirmi/perception-true-vs-estimate.jpg",
+          alt: "Grid of simulation views with moving red targets: the top row uses the true target direction, the bottom row the perception network's estimate; each pair shows the wrist camera and an outside view.",
+          caption:
+            "Simulation (Isaac Sim), moving targets: the search policy driven by the true target direction (top row) and by the perception network's estimate (bottom row). Each pair: wrist camera and outside view.",
+        },
+        gallery: [
+          {
+            type: "image",
+            src: "/media/mirmi/perception-scene-and-wrist.jpg",
+            wide: true,
+            alt: "Left: two white simulated arms, one holding a camera near a red ball behind a green leaf disc. Right: the wrist camera's view of the red ball, partly hidden by the green leaf, with a small detection marker on it.",
+            caption:
+              "Simulation (Isaac Sim): an active-perception scene. Left: the two arms from outside. Right: the wrist camera's view, with a leaf (green) partly hiding the target (red).",
+          },
+          {
+            type: "image",
+            src: "/media/mirmi/perception-wrist-depth.jpg",
+            alt: "Depth image from the simulated wrist camera: five spheres shown in red and yellow by distance, the gripper in blue at the bottom right, and black background where there is no depth return.",
+            caption:
+              "Simulation, wrist camera depth: spheres placed at known positions, coloured by distance in metres (black = no return); the gripper appears at the bottom right. The network reads the target's range from this image.",
+          },
+          {
+            type: "image",
+            src: "/media/mirmi/perception-claim-withhold.jpg",
+            alt: "Four small wrist-camera images with the predicted keypoint: a clear red target (claimed), a target partly hidden behind a leaf (withheld), a hidden target (withheld), and a target among leaves (claimed).",
+            caption:
+              "Simulation, network output (yellow cross = predicted keypoint): it claims the target when it is clear or seen between leaves, and withholds it when it is partly or fully hidden.",
+          },
+        ],
       },
     ],
     credits: [
@@ -130,6 +225,30 @@ export const MY_PROJECTS: Project[] = [
         "Real robot: first PBVS trials. Left: the UR3e follows the ArUco cube moved by hand. Right: screen during a trial: wrist-camera view with the detected marker (top), live robot state in RViz and servo status (bottom). The two sides are not synchronized. 1.5× speed.",
     },
     gallery: [
+      {
+        type: "video",
+        src: "/media/bottle/pbvs-real-robot.mp4",
+        poster: "/media/bottle/pbvs-real-robot.jpg",
+        alt: "Real UR3e arm with a camera and gripper above a checkerboard; a hand moves an ArUco-marked cube and the arm follows it.",
+        caption:
+          "Real robot (phone video): PBVS trial with an ArUco cube. The cube is moved by hand and the UR3e keeps its camera centred above it. Real speed.",
+      },
+      {
+        type: "video",
+        src: "/media/bottle/pbvs-camera-status.mp4",
+        poster: "/media/bottle/pbvs-camera-status.jpg",
+        alt: "Wrist-camera view of an ArUco cube on a checkerboard with its detected pose drawn on it, next to the controller's live status: error in millimetres, armed state and collision check.",
+        caption:
+          "Real robot (screen recording): the wrist-camera view with the detected cube pose, and the controller's live status. The run ends aligned within 2 mm and the servo disarms itself. 1.5× speed.",
+      },
+      {
+        type: "video",
+        src: "/media/bottle/pbvs-rviz.mp4",
+        poster: "/media/bottle/pbvs-rviz.jpg",
+        alt: "RViz view of the UR3e model with its camera and gripper, and a small ArUco cube on the grid below it; the arm moves as the cube moves.",
+        caption:
+          "Real robot (RViz, same run): not a simulation. RViz draws the UR3e from its live joint readings, and the cube where the camera detects it. 1.5× speed.",
+      },
       {
         type: "image",
         src: "/media/bottle/cap-detection-distractors.jpg",

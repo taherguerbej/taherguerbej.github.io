@@ -138,6 +138,14 @@ export const ProjectDetails: FC<ProjectDetailsProps> = ({
                   <MediaCaption text={sub.media.caption} />
                 </figure>
               )}
+              {sub.gallery?.map((item) => (
+                <figure key={item.src} className="mt-5">
+                  <div className="overflow-hidden rounded-xl bg-midnight">
+                    <ProjectMedia media={item} mode="full" />
+                  </div>
+                  <MediaCaption text={item.caption} />
+                </figure>
+              ))}
               {sub.credit && (
                 <p className="mt-4 border-t border-white/10 pt-3 text-xs text-neutral-500">
                   {sub.credit}
@@ -151,8 +159,13 @@ export const ProjectDetails: FC<ProjectDetailsProps> = ({
               <h4 className="mb-3 mt-8 text-eyebrow">{ui.projects.moreMedia}</h4>
               <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
                 {gallery.map((item) => (
-                  <figure key={item.src}>
-                    <div className="aspect-[4/3] overflow-hidden rounded-xl bg-midnight">
+                  <figure
+                    key={item.src}
+                    className={item.wide ? "md:col-span-2" : undefined}
+                  >
+                    <div
+                      className={`overflow-hidden rounded-xl bg-midnight ${item.wide ? "" : "aspect-[4/3]"}`}
+                    >
                       <ProjectMedia media={item} mode="full" />
                     </div>
                     <MediaCaption text={item.caption} />

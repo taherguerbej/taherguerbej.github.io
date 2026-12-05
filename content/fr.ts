@@ -56,18 +56,20 @@ const projects: Project[] = [
     },
     gallery: [
       {
-        ...MIRMI.gallery![0],
+        ...MIRMI.gallery!.find((m) => m.src.endsWith("active-search.mp4"))!,
         alt: "Robot à deux bras simulé : une caméra au poignet cherche une balle rouge parmi des feuilles, puis le second bras l'atteint.",
         caption:
           "Simulation (Isaac Sim) : le bras caméra cherche la cible rouge, puis l'autre bras l'atteint. À gauche : vue extérieure. À droite : caméra au poignet.",
       },
       {
-        ...MIRMI.gallery![1],
+        // French keeps this one for now (the English page uses the bench photo).
+        type: "image",
+        src: "/media/mirmi/dual-piper-rig.jpg",
         alt: "Deux bras robotiques AgileX Piper sur une table, dans la cage du laboratoire MIRMI.",
         caption: "Robots réels : le banc à deux bras Piper du MIRMI.",
       },
       {
-        ...MIRMI.gallery![2],
+        ...MIRMI.gallery!.find((m) => m.src.endsWith("hidden-target-reach.mp4"))!,
         alt: "Recherche simulée où la cible est cachée derrière des feuilles : le bras caméra la trouve, puis l'autre bras l'atteint.",
         caption:
           "Simulation (Isaac Sim) : la cible est cachée derrière des feuilles ; le bras caméra la trouve et l'autre bras l'atteint.",
@@ -76,6 +78,8 @@ const projects: Project[] = [
     subprojects: [
       {
         ...MIRMI.subprojects![0],
+        // Figures and new bullets are on the English page only for now.
+        gallery: undefined,
         title: "Filtre de sécurité pour deux bras (OSCBF)",
         description:
           "Une couche de sécurité entre chaque politique de commande et les moteurs : elle ne modifie une commande que du strict nécessaire pour respecter les limites articulaires et éviter les collisions.",
@@ -84,8 +88,11 @@ const projects: Project[] = [
           "Contraintes de limites articulaires, de table, d'auto-collision et de collision entre les bras.",
           "Testé sur les robots réels, entre la politique apprise et les moteurs.",
         ],
-        media: MIRMI.subprojects![0].media && {
-          ...MIRMI.subprojects![0].media,
+        // French keeps the Genesis box video for now (the English page shows the dual-arm run).
+        media: {
+          type: "video",
+          src: "/media/mirmi/safety-filter-off-vs-on.mp4",
+          poster: "/media/mirmi/safety-filter-off-vs-on.jpg",
           alt: "Deux bras Piper simulés côte à côte qui avancent vers une boîte rouge ; avec le filtre activé, le bras s'arrête avant la boîte.",
           caption:
             "Simulation (Genesis) : filtre de sécurité désactivé (à gauche) et activé (à droite), face à une boîte.",
@@ -124,7 +131,8 @@ const projects: Project[] = [
     },
     gallery: [
       {
-        ...BOTTLE.gallery![0],
+        // The English page shows two PBVS videos first; French keeps the cap image only for now.
+        ...BOTTLE.gallery!.find((m) => m.src.endsWith("cap-detection-distractors.jpg"))!,
         alt: "Vue de dessus d'un bouchon bleu dont le bord est ajusté par une ellipse cyan ; une trousse bleue et une souris bleue à côté sont rejetées.",
         caption:
           "Image réelle (D435) : le détecteur hybride choisit le bouchon (bord en cyan) et rejette les objets de la même couleur (trousse, souris).",

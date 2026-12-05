@@ -11,6 +11,8 @@ export interface ProjectMedia {
   alt: string;
   /** Visible caption. Say "Simulation" or "Real robot" explicitly. */
   caption?: string;
+  /** In a gallery grid: span both columns at the image's own shape. */
+  wide?: boolean;
 }
 
 export interface ProjectLink {
@@ -24,6 +26,8 @@ export interface SubProject {
   description: string;
   bullets: string[];
   media?: ProjectMedia;
+  /** Extra figures, shown full width under the main media. */
+  gallery?: ProjectMedia[];
   /** Whose work this builds on. Shown under the sub-project. */
   credit?: string;
 }
