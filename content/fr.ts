@@ -148,6 +148,9 @@ const projects: Project[] = [
     tags: REMAIN.tags.map(term),
     media: REMAIN.media && {
       ...REMAIN.media,
+      // The English page shows a real + simulation montage; French keeps the real clip for now.
+      src: "/media/remain/real-ur3e-inspection.mp4",
+      poster: "/media/remain/real-ur3e-inspection.jpg",
       alt: "UR3e réel avec une caméra RealSense au poignet, qui se déplace entre des points de vue autour d'une chaussure noire posée sur un plateau tournant, au laboratoire.",
       caption:
         "Robot réel : l'UR3e déplace sa caméra au poignet entre les points de vue d'inspection autour de la chaussure.",

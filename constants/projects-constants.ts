@@ -167,20 +167,20 @@ export const MY_PROJECTS: Project[] = [
     accent: "from-royal/40 to-lavender/10",
     media: {
       type: "video",
-      src: "/media/remain/real-ur3e-inspection.mp4",
-      poster: "/media/remain/real-ur3e-inspection.jpg",
-      alt: "Real UR3e arm with a RealSense camera on its wrist moving between viewpoints around a black shoe on a turntable in the lab.",
+      src: "/media/remain/inspection-combined.mp4",
+      poster: "/media/remain/inspection-combined.jpg",
+      alt: "Left: real UR3e arm with a RealSense camera on its wrist moving around a black shoe in the lab. Right: the simulation, with RViz on top and Gazebo with the live camera image below.",
       caption:
-        "Real robot: the UR3e moves its wrist camera between inspection viewpoints around the shoe.",
+        "Left, real robot: the UR3e moves its wrist camera between inspection viewpoints around the shoe. Right, simulation: RViz (top) and Gazebo with the camera image (bottom). Two separate runs, not synchronized; simulation at 1.5× speed.",
     },
     gallery: [
       {
         type: "video",
-        src: "/media/remain/shoe-inspection-sim.mp4",
-        poster: "/media/remain/shoe-inspection-sim.jpg",
-        alt: "Left: simulated UR3e arm on a table moving around a shoe. Right: the wrist camera image showing the shoe from changing angles.",
+        src: "/media/remain/shoe-inspection-sim-window.mp4",
+        poster: "/media/remain/shoe-inspection-sim-window.jpg",
+        alt: "Screen recording: RViz showing the UR3e model on the left; Gazebo on the right with the robot on a table and the wrist camera image of the shoe.",
         caption:
-          "Simulation (Gazebo): the UR3e moves its wrist camera from one viewpoint to the next around the shoe. Left: the scene (zoomed in). Right: the live camera image. 1.5× speed.",
+          "Simulation: the UR3e moves its wrist camera from one viewpoint to the next around the shoe. Left: RViz. Right: Gazebo, with the live camera image in the side panel. 1.5× speed.",
       },
       {
         type: "image",
