@@ -1,6 +1,6 @@
 import { type JourneyStop, type Stat } from "@/types/portfolio-types";
 
-export const HERO_NAME = "Taher Guerbej";
+export const HERO_NAME = "TAHER GUERBEJ";
 
 export const HERO_ROLE = "Robotics & Mechatronics Engineering Student";
 
