@@ -4,4 +4,4 @@ export const MARQUEE = {
 } as const;
 
 export const SKILL_CHIP_CLASS =
-  "whitespace-nowrap rounded-full border border-white/10 bg-white/[0.04] px-5 py-2.5 text-sm text-neutral-200 transition-colors hover:border-white/30 hover:bg-white/[0.08] md:text-base";
+  "inline-flex items-center gap-2 whitespace-nowrap rounded-full border border-white/10 bg-white/[0.04] px-5 py-2.5 text-sm text-neutral-200 transition-colors hover:border-white/30 hover:bg-white/[0.08] md:text-base";

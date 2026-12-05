@@ -106,7 +106,7 @@ section[id] {
 
 body {
   background: #030412;
-  font-family: var(--font-funnel-display), sans-serif;
+  font-family: var(--font-funnel-sans), sans-serif;
   color: white;
   overflow-x: hidden;
 }
@@ -476,4 +476,200 @@ body {
     linear-gradient(to right, rgba(59, 91, 255, 0.16) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(59, 91, 255, 0.16) 1px, transparent 1px);
   background-size: 140px 140px;
+}
+
+/* Hero robot (components/portfolio/hero-robot.tsx): rises from below the
+   screen edge, waves, sinks back. All parts share one 11 s timeline. */
+.hero-robot,
+.hero-robot-upper,
+.hero-robot-forearm,
+.hero-robot-head,
+.hero-robot-eyes {
+  animation-duration: 11s;
+  animation-iteration-count: infinite;
+  animation-fill-mode: both;
+  animation-delay: calc(var(--intro-delay) + 1.4s);
+}
+
+.hero-robot {
+  /* --robot-h is set in hero-robot.tsx to fit below the hero buttons. */
+  height: var(--robot-h, min(19rem, 30vh));
+  animation-name: robot-peek;
+  animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.hero-robot-upper,
+.hero-robot-forearm,
+.hero-robot-head,
+.hero-robot-eyes {
+  transform-box: view-box;
+  animation-timing-function: ease-in-out;
+}
+
+.hero-robot-upper {
+  transform-origin: 180px 220px;
+  animation-name: robot-shoulder;
+}
+
+.hero-robot-forearm {
+  transform-origin: 214px 162px;
+  animation-name: robot-wave;
+}
+
+.hero-robot-head {
+  transform-origin: 120px 204px;
+  animation-name: robot-head;
+}
+
+.hero-robot-eyes {
+  transform-origin: 120px 134px;
+  animation-name: robot-blink;
+}
+
+/* Eyes follow the cursor (--eye-x/--eye-y set in hero-robot.tsx). */
+.hero-robot-gaze {
+  transform: translate(var(--eye-x, 0px), var(--eye-y, 0px));
+  transition: transform 0.15s ease-out;
+}
+
+@keyframes robot-peek {
+  0%, 4% { transform: translateY(105%); }
+  14%, 62% { transform: none; }
+  74%, 100% { transform: translateY(105%); }
+}
+
+@keyframes robot-shoulder {
+  0%, 14% { transform: rotate(18deg); }
+  18%, 52% { transform: none; }
+  60%, 100% { transform: rotate(18deg); }
+}
+
+@keyframes robot-wave {
+  0%, 17% { transform: none; }
+  21% { transform: rotate(-24deg); }
+  26% { transform: rotate(14deg); }
+  31% { transform: rotate(-24deg); }
+  36% { transform: rotate(14deg); }
+  41% { transform: rotate(-24deg); }
+  46% { transform: rotate(10deg); }
+  52%, 100% { transform: none; }
+}
+
+@keyframes robot-head {
+  0%, 15% { transform: none; }
+  20%, 50% { transform: rotate(-7deg); }
+  58%, 100% { transform: none; }
+}
+
+@keyframes robot-blink {
+  0%, 33% { transform: none; }
+  34.5% { transform: scaleY(0.1); }
+  36%, 100% { transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-robot,
+  .hero-robot * {
+    animation: none !important;
+  }
+}
+
+/* ArUco cursor (DICT_4X4_50, ID 0) on empty space; the normal system
+   cursor over anything clickable (hand) and over text (arrow), so the
+   marker never hides what is being read or clicked. Kept outside the
+   Tailwind layers so it wins over `cursor-pointer`. */
+html,
+body {
+  cursor: url("/cursors/aruco.svg") 16 16, url("/cursors/aruco.png") 16 16, auto;
+}
+
+p,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+li,
+blockquote,
+figcaption,
+dt,
+dd,
+th,
+td {
+  cursor: default;
+}
+
+a,
+button,
+[role="button"],
+label,
+summary,
+select,
+.cursor-pointer {
+  cursor: pointer;
+}
+
+.cursor-zoom-in {
+  cursor: zoom-in;
+}
+
+.cursor-zoom-out {
+  cursor: zoom-out;
+}
+
+input,
+textarea,
+[contenteditable="true"] {
+  cursor: text;
+}
+
+/* Focus orbit: the outer dashed ring drifts, the chip-to-node traces flow
+   toward the nodes, and the chip glow breathes. Off with reduced motion. */
+.focus-orbit-dash {
+  animation: focus-orbit-dash 30s linear infinite;
+}
+.focus-orbit-trace {
+  animation: focus-orbit-trace 1.6s linear infinite;
+}
+.focus-core-glow {
+  animation: focus-core-glow 4s ease-in-out infinite;
+}
+@keyframes focus-orbit-dash {
+  to { stroke-dashoffset: -360; }
+}
+@keyframes focus-orbit-trace {
+  to { stroke-dashoffset: -28; }
+}
+@keyframes focus-core-glow {
+  0%, 100% { opacity: 0.75; transform: scale(0.96); }
+  50% { opacity: 1; transform: scale(1.04); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .focus-orbit-dash,
+  .focus-orbit-trace,
+  .focus-core-glow {
+    animation: none;
+  }
+  .focus-orbit-satellites {
+    display: none;
+  }
+}
+
+/* Focus "secret component": the conic border slowly turns. */
+@property --secret-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+.focus-secret-border {
+  animation: focus-secret-spin 8s linear infinite;
+}
+@keyframes focus-secret-spin {
+  to { --secret-angle: 360deg; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .focus-secret-border {
+    animation: none;
+  }
 }

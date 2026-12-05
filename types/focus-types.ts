@@ -1,7 +1,14 @@
 import { type FocusArea } from "@/types/portfolio-types";
 
-export interface FocusCardProps {
+export interface FocusNodeCardProps {
   area: FocusArea;
   index: number;
-  total: number;
+  active: boolean;
+  onActive: (index: number | null) => void;
+  onOpen: (index: number) => void;
+}
+
+export interface FocusDetailsModalProps {
+  area: FocusArea;
+  onClose: () => void;
 }

@@ -4,6 +4,7 @@ import { useRef, type FC } from "react";
 import { motion, useScroll, useTransform } from "motion/react";
 import { AboutBio } from "@/components/about/about-bio";
 import { AboutStatCard } from "@/components/about/about-stat-card";
+import { AboutJourney } from "@/components/about/about-journey";
 import { SkillsMarquee } from "@/components/about/skills-marquee";
 import { SectionHeader } from "@/components/ui/section-header";
 import { useContent } from "@/components/i18n/locale-provider";
@@ -49,6 +50,9 @@ export const About: FC = () => {
           {stats.map((stat, index) => (
             <AboutStatCard key={stat.label} {...stat} index={index} />
           ))}
+        </div>
+        <div className="lg:col-span-12">
+          <AboutJourney />
         </div>
       </div>
 

@@ -4,6 +4,44 @@ import { useEffect, useRef, useState, type FC } from "react";
 import { useScroll, useTransform, motion, useInView } from "motion/react";
 import { type Experience, type TimelineProps } from "@/types/portfolio-types";
 
+/** Organisation logo on a white tile, or its initials when there is none. */
+const OrgLogo: FC<{ item: Experience; className?: string }> = ({ item, className = "" }) =>
+  item.logo ? (
+    <span className={`flex h-14 min-w-14 w-fit shrink-0 items-center justify-center self-start rounded-xl bg-white p-1.5 shadow-lg shadow-aqua/10 ${className}`}>
+      {/* Wide logos (Watts) widen the tile instead of shrinking. */}
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={item.logo.src} alt={item.logo.alt} className="h-full w-auto max-w-[9rem] object-contain" />
+    </span>
+  ) : (
+    <span
+      aria-hidden
+      className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-xl border border-white/15 bg-white/[0.06] text-base font-bold text-white/80 ${className}`}
+    >
+      {item.job
+        .split("·")[0]
+        .trim()
+        .split(/\s+/)
+        .slice(0, 2)
+        .map((word) => word[0])
+        .join("")}
+    </span>
+  );
+
+/** Organisation name, linked to its official site when there is one. */
+const OrgName: FC<{ item: Experience }> = ({ item }) =>
+  item.url ? (
+    <a
+      href={item.url}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="underline decoration-white/20 underline-offset-4 transition-colors hover:text-aqua hover:decoration-aqua"
+    >
+      {item.job}
+    </a>
+  ) : (
+    <>{item.job}</>
+  );
+
 const TimelineItem: FC<{ item: Experience; index: number }> = ({
   item,
   index,
@@ -29,16 +67,18 @@ const TimelineItem: FC<{ item: Experience; index: number }> = ({
           />
         </div>
         <div className="flex-col hidden gap-2 text-xl font-bold md:flex md:pl-20 md:text-4xl text-neutral-300">
+          <OrgLogo item={item} className="mb-2" />
           <h3 className="text-gradient">{item.date}</h3>
           <h3 className="text-xl md:text-2xl text-white">{item.title}</h3>
-          <h3 className="text-base md:text-lg font-medium text-neutral-500">{item.job}</h3>
+          <h3 className="text-base md:text-lg font-medium text-neutral-500"><OrgName item={item} /></h3>
         </div>
       </div>
       <div className="relative w-full pl-20 pr-4 md:pl-4">
         <div className="block mb-4 text-2xl font-bold text-left text-neutral-300 md:hidden">
+          <OrgLogo item={item} className="mb-3 !h-11 !min-w-11" />
           <h3 className="text-gradient text-base mb-1">{item.date}</h3>
           <h3 className="text-xl">{item.title}</h3>
-          <h3 className="text-base text-neutral-500">{item.job}</h3>
+          <h3 className="text-base text-neutral-500"><OrgName item={item} /></h3>
         </div>
         <div className="space-y-3">
           {item.contents.map((content, contentIndex) => (

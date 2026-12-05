@@ -18,6 +18,7 @@ const TERMS: Record<string, string> = {
   "Hand-eye calibration": "Calibration main-œil",
   "Visual servoing (PBVS/IBVS)": "Asservissement visuel (PBVS/IBVS)",
   "Reinforcement learning (PPO, DQN)": "Apprentissage par renforcement (PPO, DQN)",
+  "Reinforcement learning": "Apprentissage par renforcement",
   "Deep learning": "Apprentissage profond",
   Kinematics: "Cinématique",
   Assembly: "Assembleur",
@@ -30,6 +31,16 @@ const TERMS: Record<string, string> = {
 };
 
 const term = (text: string) => TERMS[text] ?? text;
+
+/** Same media as the English page, picked by file name. */
+const pick = (project: Project, file: string) =>
+  project.gallery!.find((m) => m.src.endsWith(file))!;
+
+/** Same links as the English page, with French labels. */
+const frLinks = (project: Project, labels: string[]) =>
+  project.links?.map((link, index) => ({ ...link, label: labels[index] }));
+
+const REPORT_EN = "(PDF, en anglais)";
 
 const projects: Project[] = [
   {
@@ -56,56 +67,77 @@ const projects: Project[] = [
     },
     gallery: [
       {
-        ...MIRMI.gallery!.find((m) => m.src.endsWith("active-search.mp4"))!,
+        ...pick(MIRMI, "active-search.mp4"),
         alt: "Robot à deux bras simulé : une caméra au poignet cherche une balle rouge parmi des feuilles, puis le second bras l'atteint.",
         caption:
           "Simulation (Isaac Sim) : le bras caméra cherche la cible rouge, puis l'autre bras l'atteint. À gauche : vue extérieure. À droite : caméra au poignet.",
       },
       {
-        // French keeps this one for now (the English page uses the bench photo).
-        type: "image",
-        src: "/media/mirmi/dual-piper-rig.jpg",
-        alt: "Deux bras robotiques AgileX Piper sur une table, dans la cage du laboratoire MIRMI.",
-        caption: "Robots réels : le banc à deux bras Piper du MIRMI.",
+        ...pick(MIRMI, "dual-piper-lab.mp4"),
+        alt: "Vidéo au téléphone des deux bras Piper noirs sur un établi du MIRMI, qui bougent en même temps.",
+        caption:
+          "Robots réels (vidéo au téléphone) : les deux bras Piper bougent ensemble sur l'établi du MIRMI. Une personne à l'arrière-plan est floutée.",
       },
       {
-        ...MIRMI.gallery!.find((m) => m.src.endsWith("hidden-target-reach.mp4"))!,
-        alt: "Recherche simulée où la cible est cachée derrière des feuilles : le bras caméra la trouve, puis l'autre bras l'atteint.",
+        ...pick(MIRMI, "isaaclab-parallel-envs.mp4"),
+        alt: "De nombreuses copies de la même scène simulée à deux bras sur un sol quadrillé gris ; dans chacune, les bras blancs se dirigent vers leur propre cible, marquée par de petits axes colorés.",
         caption:
-          "Simulation (Isaac Sim) : la cible est cachée derrière des feuilles ; le bras caméra la trouve et l'autre bras l'atteint.",
+          "Simulation (Isaac Lab) : de nombreuses copies de la scène tournent en même temps, comme pendant l'entraînement PPO (4 096 en parallèle sur un seul GPU d'ordinateur portable). Ici : la politique d'atteinte entraînée, chaque copie avec sa propre cible aléatoire.",
+      },
+      {
+        ...pick(MIRMI, "dual-piper-lab-bench.jpg"),
+        alt: "Les deux bras AgileX Piper noirs côte à côte sur un établi en bois, dans la cage grillagée du laboratoire MIRMI, à côté d'une plante en pot et d'une affiche du MIRMI.",
+        caption:
+          "Robots réels : le banc à deux bras Piper sur son établi au MIRMI, à côté de la plante qui sert de scène feuillue.",
       },
     ],
     subprojects: [
       {
         ...MIRMI.subprojects![0],
-        // Figures and new bullets are on the English page only for now.
-        gallery: undefined,
         title: "Filtre de sécurité pour deux bras (OSCBF)",
         description:
           "Une couche de sécurité entre chaque politique de commande et les moteurs : elle ne modifie une commande que du strict nécessaire pour respecter les limites articulaires et éviter les collisions.",
         bullets: [
           "Filtre à fonctions barrières de contrôle à 12 ddl pour deux bras AgileX Piper, exécuté à 100 Hz.",
           "Contraintes de limites articulaires, de table, d'auto-collision et de collision entre les bras.",
-          "Testé sur les robots réels, entre la politique apprise et les moteurs.",
+          "Exécuté sur les robots réels, entre la politique apprise et les moteurs.",
+          "Modèle de collision de 17 sphères par bras, soit 289 barrières entre les bras ; le filtre résout le problème pour les deux bras en 0,13 ms par pas de commande.",
+          "En simulation avec une politique aléatoire : les pas en violation sont passés de 1 156 à 10 (sur 1 200), les pas à l'intérieur d'une boîte-obstacle de 579 à 0 (sur 600), et les deux bras, qui se heurtent sans le filtre, ne se sont jamais touchés ; 99,4 % des commandes sûres sont passées sans modification.",
+          "Deux modes de sortie avec les mêmes barrières : les vitesses articulaires les plus proches (utilisé sur le banc), ou le mouvement de pince le plus proche, qui garde la pince à moins de 0,2 cm de sa ligne commandée.",
         ],
-        // French keeps the Genesis box video for now (the English page shows the dual-arm run).
-        media: {
-          type: "video",
-          src: "/media/mirmi/safety-filter-off-vs-on.mp4",
-          poster: "/media/mirmi/safety-filter-off-vs-on.jpg",
-          alt: "Deux bras Piper simulés côte à côte qui avancent vers une boîte rouge ; avec le filtre activé, le bras s'arrête avant la boîte.",
+        media: MIRMI.subprojects![0].media && {
+          ...MIRMI.subprojects![0].media,
+          alt: "Deux simulations côte à côte des deux bras Piper qui se balancent l'un vers l'autre avec les mêmes commandes. À gauche, filtre désactivé : les bras se heurtent, les segments en contact deviennent rouges et un bandeau COLLISION apparaît. À droite, filtre activé : les bras s'arrêtent avant de se toucher.",
           caption:
-            "Simulation (Genesis) : filtre de sécurité désactivé (à gauche) et activé (à droite), face à une boîte.",
+            "Simulation (PyBullet), vitesse réelle : les deux côtés reçoivent les mêmes commandes sinusoïdales à phases aléatoires, qui balancent les bras l'un vers l'autre. Filtre désactivé (à gauche) : les bras se heurtent, 3,3 s de contact sur 16 s, segments en contact en rouge. Filtre activé (à droite) : aucun contact, et les bras restent toujours à au moins 3 cm l'un de l'autre.",
         },
         credit:
           "Construit sur les bibliothèques open source OSCBF et CBFpy de Daniel Morton et Marco Pavone (Stanford ASL, licence MIT). Ma part : les modèles du Piper et des deux bras, les contraintes et le déploiement.",
+      },
+      {
+        ...MIRMI.subprojects![1],
+        title: "Perception : de la caméra au réseau",
+        description:
+          "Un petit réseau trouve la cible dans l'image RGB-D de la caméra au poignet ; la géométrie transforme ce pixel en direction et en distance, et un critère de validation décide quand le bras d'atteinte peut s'y fier.",
+        bullets: [
+          "Jumeau simulé de la caméra ZED X au poignet : même champ de vision (224 × 126 à 52,64°), même support et même boîtier, après correction d'une première version où le support regardait à 90° de la bonne direction et où le boîtier occupait 61,6 % de l'image.",
+          "Étiquettes exprimées dans le repère de la caméra, pour que l'erreur de calibration main-œil n'entre pas dans le réseau ; 5 000 images simulées, avec n'importe quel roulis de la caméra.",
+          "CNN supervisé (5 couches, 407 k paramètres) qui prédit un point clé (softmax spatial) et une confiance ; la distance est lue dans l'image de profondeur autour de ce pixel.",
+          "Erreur 3D médiane de 1,67 mm, contre 22,6 mm en régressant directement (x, y, z).",
+          "Critère de validation pour le bras d'atteinte : confiance ≥ 0,90, cible à au moins 20 px du bord de l'image et aucun bras sur la ligne de visée, stable pendant 10 images. Précision des détections confiantes : 1,000 en simulation.",
+        ],
+        media: MIRMI.subprojects![1].media && {
+          ...MIRMI.subprojects![1].media,
+          alt: "Recherche simulée où la cible est cachée derrière des feuilles : le bras caméra regarde autour de lui jusqu'à ce que le réseau trouve la balle rouge, puis l'autre bras l'atteint. Vue extérieure à gauche, caméra au poignet à droite, avec l'estimation du réseau à côté de la position réelle.",
+          caption:
+            "Simulation (Isaac Sim), vitesse ×2 : la cible est cachée derrière des feuilles. Le bras caméra cherche jusqu'à ce que le réseau la trouve (croix cyan = estimation du réseau, anneau jaune = position réelle), puis l'autre bras l'atteint.",
+        },
       },
     ],
     credits: [
       "Filtre de sécurité construit sur OSCBF / CBFpy (D. Morton, M. Pavone, Stanford ASL).",
     ],
-    // Report and code links are on the English page only for now.
-    links: undefined,
+    links: frLinks(MIRMI, [`Rapport de stage ${REPORT_EN}`, "Code (GitHub)"]),
   },
   {
     ...BOTTLE,
@@ -133,21 +165,35 @@ const projects: Project[] = [
     },
     gallery: [
       {
-        // The English page shows two PBVS videos first; French keeps the cap image only for now.
-        ...BOTTLE.gallery!.find((m) => m.src.endsWith("cap-detection-distractors.jpg"))!,
+        ...pick(BOTTLE, "pbvs-real-robot.mp4"),
+        alt: "Bras UR3e réel avec une caméra et une pince au-dessus d'un damier ; une main déplace un cube marqué d'un ArUco et le bras le suit.",
+        caption:
+          "Robot réel (vidéo au téléphone) : essai PBVS avec un cube ArUco. Le cube est déplacé à la main et l'UR3e garde sa caméra centrée au-dessus. Vitesse réelle.",
+      },
+      {
+        ...pick(BOTTLE, "pbvs-camera-status.mp4"),
+        alt: "Image de la caméra au poignet : un cube ArUco sur un damier avec sa pose détectée dessinée dessus, à côté de l'état du contrôleur en direct : erreur en millimètres, état armé et vérification de collision.",
+        caption:
+          "Robot réel (enregistrement d'écran) : l'image de la caméra au poignet avec la pose détectée du cube, et l'état du contrôleur en direct. L'essai se termine aligné à 2 mm près et l'asservissement se désarme de lui-même. Vitesse ×1,5.",
+      },
+      {
+        ...pick(BOTTLE, "pbvs-rviz.mp4"),
+        alt: "Vue RViz du modèle de l'UR3e avec sa caméra et sa pince, et un petit cube ArUco sur la grille en dessous ; le bras bouge quand le cube bouge.",
+        caption:
+          "Robot réel (RViz, même essai) : ce n'est pas une simulation. RViz dessine l'UR3e à partir de ses positions articulaires en direct, et le cube là où la caméra le détecte. Vitesse ×1,5.",
+      },
+      {
+        ...pick(BOTTLE, "cap-detection-distractors.jpg"),
         alt: "Vue de dessus d'un bouchon bleu dont le bord est ajusté par une ellipse cyan ; une trousse bleue et une souris bleue à côté sont rejetées.",
         caption:
           "Image réelle (D435) : le détecteur hybride choisit le bouchon (bord en cyan) et rejette les objets de la même couleur (trousse, souris).",
       },
     ],
-    // Code links are on the English page only for now.
-    links: undefined,
+    links: frLinks(BOTTLE, ["Code de l'équipe (GitHub)"]),
   },
   {
     ...REMAIN,
-    // Report links are on the English page only for now.
-    links: undefined,
-    title: "Inspection de chaussures guidée par vision avec un UR3e",
+    title: "Projet REMAIN : inspection de chaussures guidée par vision avec un UR3e",
     category: "Projet de groupe · REMAIN (Interreg Sudoe)",
     team: "Équipe de 8 étudiants",
     description:
@@ -159,35 +205,50 @@ const projects: Project[] = [
       "Intégration de la localisation par caméra de profondeur RealSense et de la calibration main-œil.",
       "Chaîne ROS 2 avec un U-Net pour la segmentation des défauts et un CNN pour la classification trous/rayures.",
     ],
+    links: frLinks(REMAIN, [`Rapport de projet ${REPORT_EN}`, "Code (GitHub)"]),
     tags: REMAIN.tags.map(term),
     media: REMAIN.media && {
       ...REMAIN.media,
-      // The English page shows a real + simulation montage; French keeps the real clip for now.
-      src: "/media/remain/real-ur3e-inspection.mp4",
-      poster: "/media/remain/real-ur3e-inspection.jpg",
-      alt: "UR3e réel avec une caméra RealSense au poignet, qui se déplace entre des points de vue autour d'une chaussure noire posée sur un plateau tournant, au laboratoire.",
+      alt: "À gauche : UR3e réel avec une caméra RealSense au poignet, qui se déplace autour d'une chaussure noire au laboratoire. À droite : la simulation, avec RViz en haut et Gazebo avec l'image de la caméra en direct en bas.",
       caption:
-        "Robot réel : l'UR3e déplace sa caméra au poignet entre les points de vue d'inspection autour de la chaussure.",
+        "À gauche, robot réel : l'UR3e déplace sa caméra au poignet entre les points de vue d'inspection autour de la chaussure. À droite, simulation : RViz (en haut) et Gazebo avec l'image de la caméra (en bas). Deux essais distincts, non synchronisés ; simulation à vitesse ×1,5.",
     },
     gallery: [
       {
-        ...REMAIN.gallery![0],
-        // The English page has a newer clip; French keeps this one for now.
-        src: "/media/remain/camera-viewpoints.mp4",
-        poster: "/media/remain/camera-viewpoints.jpg",
-        alt: "UR3e simulé qui place sa caméra au poignet au-dessus d'une chaussure posée sur une table ; à côté, l'image de la caméra montre la chaussure vue de dessus.",
+        ...pick(REMAIN, "shoe-inspection-sim-window.mp4"),
+        alt: "Enregistrement d'écran : RViz montre le modèle de l'UR3e à gauche ; à droite, Gazebo avec le robot sur une table et l'image de la chaussure vue par la caméra au poignet.",
         caption:
-          "Simulation (Gazebo) : l'UR3e amène sa caméra à un point de vue d'inspection au-dessus de la chaussure. À gauche : la scène. À droite : l'image de la caméra.",
+          "Simulation : l'UR3e déplace sa caméra au poignet d'un point de vue à l'autre autour de la chaussure. À gauche : RViz. À droite : Gazebo, avec l'image de la caméra en direct dans le panneau latéral. Vitesse ×1,5.",
       },
       {
-        ...REMAIN.gallery![1],
-        // The English page shows other report figures here; French keeps this one for now.
-        type: "image",
-        src: "/media/remain/defect-segmentation.jpg",
-        poster: undefined,
-        alt: "Vue de côté d'une chaussure noire abîmée, avec les zones de défaut détectées le long de la semelle surlignées en bleu.",
+        ...pick(REMAIN, "sim-captured-viewpoints.jpg"),
+        alt: "Trois images simulées d'une chaussure sombre prises par la caméra : vue de dessus, de l'avant gauche et du côté droit.",
         caption:
-          "Segmentation des défauts (U-Net, en bleu) sur une photo de chaussure abîmée prise au smartphone : validation hors ligne du nœud de détection.",
+          "Simulation (Gazebo) : trois des cinq points de vue atteints et photographiés par la caméra au poignet (dessus, avant gauche, côté droit).",
+      },
+      {
+        ...pick(REMAIN, "viewpoints-follow-shoe.jpg"),
+        alt: "Quatre vues 3D d'un modèle de chaussure en forme de boîte entouré de cinq cônes colorés ; d'une vue à l'autre, la chaussure est déplacée et tournée et les cônes la suivent.",
+        caption:
+          "Simulation : les cinq points de vue sont définis dans le repère de la chaussure ; ils se déplacent et tournent donc avec elle (ici décalée jusqu'à 0,2 m et tournée de 52°).",
+      },
+      {
+        ...pick(REMAIN, "handeye-calibration.jpg"),
+        alt: "À gauche : image caméra d'un marqueur ArUco sur une boîte en carton. À droite : la fenêtre de calibration easy_handeye2 avec la méthode de Tsai-Lenz sélectionnée et une translation calculée.",
+        caption:
+          "Robot réel : calibration main-œil (caméra au poignet). À gauche : la caméra au poignet voit le marqueur ArUco. À droite : résolution par easy_handeye2 avec la méthode de Tsai-Lenz.",
+      },
+      {
+        ...pick(REMAIN, "segmentation-front.jpg"),
+        alt: "Vue de face d'une chaussure noire usée posée sur une boîte, avec la zone abîmée le long de l'avant de la semelle surlignée en bleu.",
+        caption:
+          "Segmentation des défauts (U-Net, en bleu), photo prise au smartphone, vue de face : les dommages le long de la semelle sont nettement délimités.",
+      },
+      {
+        ...pick(REMAIN, "segmentation-smartphone.jpg"),
+        alt: "Vue de côté de la chaussure noire usée au laboratoire, avec la semelle abîmée surlignée en bleu.",
+        caption:
+          "Photo prise au smartphone, vue de côté : la semelle défectueuse est segmentée. Sur les images de la caméra du robot, le même modèle a échoué (point de vue et éclairage différents).",
       },
     ],
     subprojects: [
@@ -200,17 +261,11 @@ const projects: Project[] = [
           "Calibration main-œil (caméra au poignet) avec un marqueur ArUco et la méthode de Tsai-Lenz (easy_handeye2). Un premier résultat, physiquement impossible, a été rejeté : il venait de mauvais paramètres du marqueur.",
           "Localisation de la chaussure à partir de l'image de profondeur : estimation du plan de la table, masque de l'objet, filtrage des contours, puis projection en position 3D et en lacet.",
           "Cinq points de vue sur un dôme elliptique autour de la chaussure, avec la caméra tournée vers elle à chaque fois ; table, chaussure et boîtier de la caméra déclarés comme objets de collision ; planification RRT* à 15 % de la vitesse maximale.",
+          "L'orientation de la caméra est calculée à chaque point de vue pour qu'elle regarde la chaussure de face, en corrigeant le décalage d'environ 90° de son montage sur le poignet.",
           "Résultat : 4 points de vue sur 5 photographiés sur le robot réel (3 sur 5 en simulation, à cause de la portée de 500 mm du bras).",
+          "Problèmes trouvés et corrigés sur le robot réel : une transformation world → base_link manquante, une auto-collision due à un lien de contact (touch link) manquant, et des échecs de cinématique inverse sur les poses latérales, dus à la table placée sous le plan de fixation du robot.",
           "Nœud de détection des défauts : un U-Net segmente les dommages et un CNN classe chaque zone en trou ou en rayure. Fiable sur des photos prises au smartphone ; sur les images du robot, les résultats baissent à cause des changements de point de vue et d'éclairage, d'où l'étape suivante : l'entraîner sur des images de la caméra du robot.",
         ],
-        // Removed from the English page; French keeps it for now.
-        media: {
-          type: "image",
-          src: "/media/remain/real-camera-viewpoints.jpg",
-          alt: "Quatre photos d'une chaussure noire usée prises par la caméra du robot : vues de dessus, de face, de gauche et de l'arrière.",
-          caption:
-            "Robot réel : images prises par la caméra au poignet depuis quatre points de vue (dessus, face, gauche, arrière).",
-        },
         credit:
           "Résultat d'équipe (8 étudiants, Clermont Auvergne INP SIGMA), rapport d'avril 2026.",
       },
@@ -218,45 +273,46 @@ const projects: Project[] = [
   },
   {
     ...RL,
-    // Report links are on the English page only for now.
-    links: undefined,
     title: "Apprentissage par renforcement pour l'évitement d'obstacles",
     category: "Projet de cours · SIGMA Clermont",
-    period: "2025",
-    team: "Avec Mohamed Ali Jomaa Ghouil",
-    // English-only images for now; the French page keeps the video alone.
-    gallery: undefined,
-    tags: [
-      "DQN",
-      "Double DQN",
-      "Policy Gradient",
-      "Actor-Critic",
-      "ROS 2",
-      "Gazebo",
-      "Python",
-    ],
     description:
-      "Apprendre à un TurtleBot3 à éviter les obstacles à partir de ses mesures LiDAR, en comparant trois familles d'algorithmes d'apprentissage par renforcement sous ROS 2 et Gazebo.",
+      "Apprendre à un TurtleBot3 à éviter les obstacles à partir de ses seules mesures LiDAR, en comparant trois familles d'algorithmes d'apprentissage par renforcement sous ROS 2 et Gazebo.",
     subDescription: [
-      "Implémentation et comparaison de DQN, Policy Gradient et Actor-Critic sur un TurtleBot3 sous ROS 2 / Gazebo.",
-      "Le robot observe 24 mesures LiDAR et choisit parmi cinq commandes de mouvement.",
-      "Meilleurs résultats avec le Double DQN et un mécanisme de sécurité prioritaire (safety override).",
+      "Intégration du TurtleBot3 Burger simulé (ROS 2 Humble, Gazebo) dans un environnement Gymnasium personnalisé : commandes de vitesse, topics LiDAR et odométrie, et réinitialisations de la simulation.",
+      "Formulation du problème d'apprentissage : 24 mesures LiDAR normalisées comme état, cinq commandes de mouvement discrètes, et une récompense pour le mouvement libre avec une pénalité qui augmente près des obstacles et en cas de collision.",
+      "Implémentation de REINFORCE, DQN et Advantage Actor-Critic (A2C) avec PyTorch, et comparaison dans le même environnement et avec la même récompense.",
+      "Amélioration de DQN en quatre versions : suppression d'un contournement de la récompense (reward hacking : tourner sur place) par mise en forme de la récompense, passage au Double DQN avec un réseau plus profond et une perte de Huber, puis ajout d'une sécurité LiDAR prioritaire qui fait tourner le robot vers le côté le plus dégagé sous 0,25 m.",
+      "Ajout de l'estimation d'avantage généralisée (GAE) à A2C, et entraînement plus robuste : une réinitialisation sûre qui ne fait jamais apparaître le robot en collision, et des points de sauvegarde choisis sur la moyenne glissante de la récompense.",
+      "Résultat : le DQN final arrive en tête de l'évaluation, avec environ deux fois la récompense moyenne de REINFORCE (307 contre 155) et deux fois la durée de survie (244 contre 128 pas).",
+      "Limite : chaque épisode d'évaluation se terminait encore par une collision après 500 à 1 500 épisodes d'entraînement sur CPU ; un entraînement plus long et PPO ou SAC sont les prochaines étapes.",
     ],
+    links: frLinks(RL, [`Rapport de projet ${REPORT_EN}`, "Code (GitHub)"]),
+    tags: RL.tags.map(term),
     media: RL.media && {
       ...RL.media,
       alt: "Vue de dessus d'un TurtleBot3 simulé qui roule entre des cylindres blancs dans une arène hexagonale, avec son balayage LiDAR dessiné en éventail bleu.",
       caption:
         "Simulation (Gazebo) : le TurtleBot3 roule entre les obstacles ; l'éventail bleu est son balayage LiDAR.",
     },
+    gallery: [
+      {
+        ...pick(RL, "gazebo-arena.jpg"),
+        alt: "Vue Gazebo d'une arène hexagonale avec des blocs verts aux coins et des cylindres blancs comme obstacles ; les rayons LiDAR du robot s'étendent en éventail bleu.",
+        caption:
+          "Simulation (Gazebo) : l'arène d'entraînement. Les cylindres blancs sont les obstacles ; les rayons bleus sont le balayage LiDAR à 360° dont l'agent apprend.",
+      },
+      {
+        ...pick(RL, "training-comparison.jpg"),
+        alt: "Quatre graphiques de la récompense par épisode sur 500 épisodes pour REINFORCE, DQN et Actor-Critic, et une superposition de leurs moyennes glissantes.",
+        caption:
+          "Simulation : récompense d'entraînement sur 500 épisodes pour les premières versions de REINFORCE, DQN et A2C, avant les améliorations décrites plus haut ; en bas à droite, leurs moyennes glissantes superposées.",
+      },
+    ],
   },
   {
     ...PFR,
-    // Report links are on the English page only for now.
-    links: undefined,
     title: "Détection de frontières et commande de sécurité pour un robot mobile",
     category: "Projet PFR · simulation ROS 2",
-    period: "Décembre 2025",
-    team: "Avec Mohamed Ali Jomaa Ghouil",
     description:
       "Un robot mobile patrouille dans une zone délimitée et doit s'arrêter avant les trous et les rebords donnant sur le vide ; il s'appuie sur le LiDAR et l'odométrie pour la supervision de sécurité, et sur le SLAM pour la cartographie.",
     subDescription: [
@@ -265,6 +321,12 @@ const projects: Project[] = [
       "Stratégie de patrouille circulaire, adaptée après l'analyse des premiers résultats.",
       "Analyse des limites de Nav2 pour cette tâche.",
     ],
+    links: frLinks(PFR, [
+      `Rapport de projet ${REPORT_EN}`,
+      `Annexe SLAM ${REPORT_EN}`,
+      "Code (GitHub)",
+    ]),
+    tags: PFR.tags.map(term),
     media: PFR.media && {
       ...PFR.media,
       alt: "Robot mobile simulé qui patrouille dans une zone fermée par des murs ; à côté, le journal du détecteur signale les trous un par un, puis un arrêt définitif.",
@@ -273,13 +335,13 @@ const projects: Project[] = [
     },
     gallery: [
       {
-        ...PFR.gallery![0],
+        ...pick(PFR, "slam-mapping.mp4"),
         alt: "Vue RViz d'une carte en grille d'occupation qui s'agrandit pendant que le robot mobile est conduit dans la zone.",
         caption:
           "Simulation (RViz) : la grille d'occupation SLAM se construit pendant que le robot est conduit dans la zone.",
       },
       {
-        ...PFR.gallery![1],
+        ...pick(PFR, "boundary-map.png"),
         alt: "Deux graphiques : une frontière bruitée relevée par cartographie manuelle, et le polygone nettoyé après post-traitement.",
         caption:
           "Simulation : frontière relevée par cartographie manuelle (à gauche) et après post-traitement (à droite).",
@@ -348,8 +410,15 @@ const RAW: SiteContent = {
   stats: [
     { value: "2", label: "Écoles d'ingénieurs (double diplôme)" },
     { value: "4 mois", label: "Stage de recherche à la TU Munich" },
-    { value: "12 ddl", label: "Filtre de sécurité pour deux bras, testé sur robots réels" },
+    { value: "Cobots", label: "Pratique des bras collaboratifs UR3e et UR10" },
     { value: "5/51", label: "Rang à l'ENISO" },
+    { value: "7/182", label: "Rang au semestre 7 à SIGMA Clermont" },
+    { value: "8/175", label: "Rang au semestre 8 à SIGMA Clermont" },
+    {
+      value: "835",
+      label: "TOEIC Listening & Reading (sur 990) : compréhension orale 435, écrite 400",
+      wide: true,
+    },
   ],
   journey: [
     { city: "Sousse", country: "Tunisie", label: "ENISO · Mécatronique" },
@@ -359,6 +428,12 @@ const RAW: SiteContent = {
       label: "SIGMA Clermont · Robotique",
     },
     { city: "Munich", country: "Allemagne", label: "MIRMI, TUM · Recherche" },
+    {
+      city: "Prochaine étape ?",
+      country: "Inconnue",
+      label: "Stage de PFE · dès mars 2027",
+      upcoming: true,
+    },
   ],
   projects,
   otherProjects: [
@@ -402,6 +477,8 @@ const RAW: SiteContent = {
       title:
         "Stagiaire de recherche · Apprentissage robotique à deux bras et perception active",
       job: "MIRMI, Université technique de Munich · Munich, Allemagne",
+      url: "https://www.mirmi.tum.de/",
+      logo: { src: "/logos/tum.svg", alt: "Logo de l'Université technique de Munich" },
       date: "Mai - sept. 2026",
       contents: [
         "Développement d'un filtre de sécurité pour deux bras (fonctions barrières de contrôle) sur deux AgileX Piper, testé sur les robots réels à 100 Hz.",
@@ -413,6 +490,7 @@ const RAW: SiteContent = {
     {
       title: "Stagiaire · Modélisation et commande d'un bras robotique industriel",
       job: "SZ METAL · Monastir, Tunisie",
+      logo: { src: "/logos/sartex-szmetal.png", alt: "Logo du groupe Sartex (SZ METAL)" },
       date: "Juillet 2025",
       contents: [
         "Modélisation et simulation d'un bras robotique (URDF, cinématique).",
@@ -422,6 +500,7 @@ const RAW: SiteContent = {
     {
       title: "Stagiaire en production",
       job: "Watts Electronics · Monastir, Tunisie",
+      logo: { src: "/logos/watts.png", alt: "Logo Watts" },
       date: "Juillet 2024",
       contents: [
         "Processus de production électronique, contraintes qualité et pratiques d'atelier.",
@@ -432,15 +511,20 @@ const RAW: SiteContent = {
     {
       title: "Diplôme d'ingénieur en génie mécanique",
       job: "SIGMA Clermont, Clermont Auvergne INP · Clermont-Ferrand, France",
+      url: "https://www.sigma-clermont.fr/",
+      logo: { src: "/logos/sigma-clermont.svg", alt: "Logo de SIGMA Clermont" },
       date: "2025 - 2027 (prévu)",
       contents: [
         "Spécialisation : Mécanismes et robots innovants (enseignée en anglais), double diplôme avec l'ENISO.",
+        "Rang : 7/182 au semestre 7, 8/175 au semestre 8.",
         "Cours principaux : ROS 2, cinématique des robots, vision par ordinateur, apprentissage automatique, apprentissage par renforcement.",
       ],
     },
     {
       title: "Diplôme d'ingénieur en génie mécatronique",
       job: "École nationale d'ingénieurs de Sousse (ENISO) · Sousse, Tunisie",
+      url: "https://www.eniso.rnu.tn/",
+      logo: { src: "/logos/eniso.svg", alt: "Logo de l'ENISO" },
       date: "2023 - 2027 (prévu)",
       contents: [
         "Rang : 5/51.",
@@ -479,6 +563,8 @@ const RAW: SiteContent = {
     seeProjects: "Voir les projets",
     scroll: "Défiler",
     scrollDown: "Défiler vers le bas",
+    // Kept in English on purpose (the owner wants the same line on both pages).
+    robotThanks: "Thanks for the visit!",
     loading: "Chargement",
     loaderTagline: "Robotique & mécatronique · Perception · Planification · Commande",
     about: {
@@ -499,15 +585,20 @@ const RAW: SiteContent = {
       toolkit: "Boîte à outils",
     },
     focus: {
-      eyebrow: "Domaines de travail",
-      title: {
-        lead: "Là où je mets mon énergie,",
-        accent: "de la simulation au matériel.",
-      },
-      hint: ["Défiler", "Empiler"],
-      card: "Domaine",
+      eyebrow: "Mes domaines",
+      title: { accent: "L'IA", lead: "au cœur de la robotique" },
+      intro:
+        "Concevoir avec passion des robots intelligents et fiables, en associant l'IA à la perception, la commande, la planification et l'intégration sur robots réels.",
       appliedIn: "Appliqué dans",
-      covers: "Ce que ça couvre",
+      explore: "Explorer",
+      close: "Fermer",
+      secret: {
+        eyebrow: "Composant secret",
+        title: "Ce qui fait tourner le reste",
+        text: "Enthousiasme, curiosité, motivation, créativité et goût de la résolution de problèmes : l'envie d'innover et de relever des défis d'automatisation industrielle ou médicale qui semblent impossibles avec les méthodes traditionnelles.",
+        traits: ["Enthousiasme", "Curiosité", "Motivation", "Créativité", "Résolution de problèmes"],
+        reveal: "Révéler",
+      },
     },
     projects: {
       eyebrow: "Projets sélectionnés",

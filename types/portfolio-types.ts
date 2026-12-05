@@ -83,6 +83,21 @@ export interface Experience {
   job: string;
   date: string;
   contents: string[];
+  /** Organisation logo in public/logos (shown on a white tile). Without
+   *  one, the timeline shows the organisation's initials. */
+  logo?: { src: string; alt: string };
+  /** Official website: makes the organisation name and logo clickable. */
+  url?: string;
+}
+
+export interface FocusTopic {
+  title: string;
+  points: string[];
+}
+
+export interface FocusDetails {
+  lead: string;
+  topics: FocusTopic[];
 }
 
 export interface FocusArea {
@@ -91,6 +106,10 @@ export interface FocusArea {
   description: string;
   /** SVG path data for a 24x24, stroked icon. */
   icon: string;
+  /** Short chips shown on the card. */
+  keywords: string[];
+  /** Opened when the card is clicked. */
+  details: FocusDetails;
   bullets: string[];
   /** Projects where this was applied. */
   appliedIn: string[];
@@ -105,11 +124,15 @@ export interface JourneyStop {
   city: string;
   country: string;
   label: string;
+  /** Not reached yet: drawn with a dashed outline. */
+  upcoming?: boolean;
 }
 
 export interface Stat {
   value: string;
   label: string;
+  /** Spans both columns of the About grid. */
+  wide?: boolean;
 }
 
 export interface ProjectDetailsProps extends Project {

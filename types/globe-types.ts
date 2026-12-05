@@ -29,4 +29,6 @@ export interface GlobeSceneProps {
   count: number;
   paused: boolean;
   compact: boolean;
+  /** Speech-bubble text shown when the visitor reaches the end of the page. */
+  thanks: string;
 }

@@ -24,8 +24,17 @@ export const FLIP_WORDS = [
 export const STATS: Stat[] = [
   { value: "2", label: "Engineering schools (double degree)" },
   { value: "4 mo", label: "Research internship at TU Munich" },
-  { value: "12-DOF", label: "Dual-arm safety filter run on real robots" },
+  { value: "Cobots", label: "Hands-on work on UR3e and UR10 collaborative arms" },
   { value: "5/51", label: "Class rank at ENISO" },
+  // Official SIGMA Clermont transcripts, semesters 7 and 8 (2025-2026).
+  { value: "7/182", label: "Semester 7 rank at SIGMA Clermont" },
+  { value: "8/175", label: "Semester 8 rank at SIGMA Clermont" },
+  // ETS certificate, 2 July 2025: Listening 435, Reading 400.
+  {
+    value: "835",
+    label: "TOEIC Listening & Reading (out of 990): Listening 435, Reading 400",
+    wide: true,
+  },
 ];
 
 export const JOURNEY: JourneyStop[] = [
@@ -36,4 +45,10 @@ export const JOURNEY: JourneyStop[] = [
     label: "SIGMA Clermont · Robotics",
   },
   { city: "Munich", country: "Germany", label: "MIRMI, TUM · Research" },
+  {
+    city: "Next stop?",
+    country: "Unknown",
+    label: "PFE internship · from March 2027",
+    upcoming: true,
+  },
 ];

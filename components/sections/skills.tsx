@@ -6,6 +6,7 @@ import { SectionHeader } from "@/components/ui/section-header";
 import { VIEWPORT_ONCE } from "@/animations/scroll-animations";
 import { useContent } from "@/components/i18n/locale-provider";
 import { Heading } from "@/components/i18n/heading";
+import { TechLogo } from "@/components/ui/tech-logo";
 
 /** Replaces the template's testimonials with grouped, factual skills. */
 export const Skills: FC = () => {
@@ -39,8 +40,9 @@ export const Skills: FC = () => {
             {group.items.map((item) => (
               <li
                 key={item}
-                className="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 text-sm text-neutral-200"
+                className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 text-sm text-neutral-200"
               >
+                <TechLogo name={item} />
                 {item}
               </li>
             ))}

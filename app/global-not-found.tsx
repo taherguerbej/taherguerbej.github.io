@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Funnel_Display } from "next/font/google";
+import { Funnel_Sans } from "next/font/google";
 import Link from "next/link";
 import { SITE_URL } from "@/constants/seo-constants";
 import "./globals.css";
@@ -8,8 +8,8 @@ import "./globals.css";
  * 404 for both languages. The site has two root layouts (/ and /fr/), so
  * the not-found page brings its own <html>.
  */
-const funnelDisplay = Funnel_Display({
-  variable: "--font-funnel-display",
+const funnelSans = Funnel_Sans({
+  variable: "--font-funnel-sans",
   subsets: ["latin", "latin-ext"],
   weight: ["400", "700", "800"],
 });
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
 
 export default function GlobalNotFound() {
   return (
-    <html lang="en" className={`${funnelDisplay.variable} h-full antialiased`}>
+    <html lang="en" className={`${funnelSans.variable} h-full antialiased`}>
       <body className="flex min-h-full items-center justify-center bg-primary px-6 text-center text-white">
         <main>
           <p className="text-gradient text-7xl font-black">404</p>

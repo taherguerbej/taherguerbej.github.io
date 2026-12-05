@@ -59,6 +59,7 @@ export const EN: SiteContent = {
     seeProjects: "See projects",
     scroll: "Scroll",
     scrollDown: "Scroll down",
+    robotThanks: "Thanks for the visit!",
     loading: "Loading",
     loaderTagline: "Robotics & Mechatronics · Perception · Planning · Control",
     about: {
@@ -76,12 +77,20 @@ export const EN: SiteContent = {
       toolkit: "Toolkit",
     },
     focus: {
-      eyebrow: "Engineering focus areas",
-      title: { lead: "Where I put my effort,", accent: "from simulation to hardware." },
-      hint: ["Scroll", "Stack"],
-      card: "Focus",
+      eyebrow: "My focus",
+      title: { accent: "AI", lead: "at the core of robotics" },
+      intro:
+        "Building intelligent, reliable robots with passion, by combining AI with perception, control, planning and real-world integration.",
       appliedIn: "Applied in",
-      covers: "What it covers",
+      explore: "Explore",
+      close: "Close",
+      secret: {
+        eyebrow: "Secret component",
+        title: "What powers the rest",
+        text: "Enthusiasm, curiosity, motivation, creativity and a love of problem solving: a drive toward innovation, and toward industrial and medical automation challenges that feel impossible with traditional methods.",
+        traits: ["Enthusiasm", "Curiosity", "Motivation", "Creativity", "Problem solving"],
+        reveal: "Reveal",
+      },
     },
     projects: {
       eyebrow: "Selected projects",

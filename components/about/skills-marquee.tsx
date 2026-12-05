@@ -5,9 +5,13 @@ import { motion } from "motion/react";
 import { Marquee } from "@/components/portfolio/marquee";
 import { MARQUEE, SKILL_CHIP_CLASS } from "@/constants/about-constants";
 import { useContent } from "@/components/i18n/locale-provider";
+import { TechLogo } from "@/components/ui/tech-logo";
 
 const Chip: FC<{ skill: string }> = ({ skill }) => (
-  <span className={SKILL_CHIP_CLASS}>{skill}</span>
+  <span className={SKILL_CHIP_CLASS}>
+    <TechLogo name={skill} className="h-4 w-4 md:h-5 md:w-5" />
+    {skill}
+  </span>
 );
 
 export const SkillsMarquee: FC = () => {

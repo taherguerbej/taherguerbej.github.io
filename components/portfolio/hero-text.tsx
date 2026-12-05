@@ -56,23 +56,20 @@ const SocialButtons: FC<{ full?: boolean }> = ({ full }) => (
 
 export const HeroText: FC = () => {
   const { locale, hero, cv, ui } = useContent();
-  // English only for now: Funnel Sans for the name, title and keywords (see
-  // root-document.tsx). French keeps Funnel Display until it is reviewed.
-  const sans = locale === "fr" ? "" : "font-[family-name:var(--font-funnel-sans)]";
   return (
     <div className="z-10 mt-24 text-center md:mt-32 md:text-left max-w-4xl">
       <div className="flex-col hidden md:flex c-space">
         <AvailabilityBadge />
 
         <h1
-          className={`reveal text-6xl lg:text-7xl font-black tracking-tight text-white ${sans}`}
+          className={`reveal text-6xl lg:text-7xl font-black tracking-tight text-white`}
           style={delay(0.12)}
         >
           {HERO_NAME}
         </h1>
 
         <p
-          className={`reveal text-2xl xl:text-3xl font-semibold mt-3 text-gradient leading-tight ${sans}`}
+          className={`reveal text-2xl xl:text-3xl font-semibold mt-3 text-gradient leading-tight`}
           style={delay(0.19)}
         >
           {hero.role}
@@ -84,7 +81,7 @@ export const HeroText: FC = () => {
               French keeps its original sizes until its keywords change. */}
           <FlipWords
             words={hero.flipWords}
-            className={`font-black text-white/90 ${sans} ${
+            className={`font-black text-white/90 ${
               locale === "fr"
                 ? "text-6xl lg:text-7xl"
                 : "whitespace-nowrap text-[clamp(3rem,4.8vw,4.5rem)]"
@@ -99,7 +96,7 @@ export const HeroText: FC = () => {
           {hero.tagline}
         </p>
 
-        <div className="reveal flex flex-wrap gap-3 mt-10" style={delay(0.4)}>
+        <div data-hero-actions className="reveal flex flex-wrap gap-3 mt-10" style={delay(0.4)}>
           <a href="#work" className="btn-primary">
             <span>{ui.viewProjects}</span>
             <span aria-hidden>→</span>
@@ -116,14 +113,14 @@ export const HeroText: FC = () => {
         <AvailabilityBadge compact />
 
         <h1
-          className={`reveal text-5xl font-black tracking-tight text-white ${sans}`}
+          className={`reveal text-5xl font-black tracking-tight text-white`}
           style={delay(0.12)}
         >
           {HERO_NAME}
         </h1>
 
         <p
-          className={`reveal text-xl font-semibold text-gradient ${sans} ${
+          className={`reveal text-xl font-semibold text-gradient ${
             locale === "fr" ? "" : "text-balance"
           }`}
           style={delay(0.19)}
@@ -134,7 +131,7 @@ export const HeroText: FC = () => {
         <div className="reveal" style={delay(0.26)}>
           <FlipWords
             words={hero.flipWords}
-            className={`font-black text-white/90 ${sans} ${
+            className={`font-black text-white/90 ${
               // French: "Planification" is wider than a phone at text-5xl.
               // English: one line on any phone, the widest keyword fits from 320px.
               locale === "fr"

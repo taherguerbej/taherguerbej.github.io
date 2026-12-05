@@ -65,7 +65,8 @@ export const SECTION_KEYS: SectionKey[] = [
   { id: "about", at: 0.5, x: -0.47, y: -0.32, scale: 1.1, presence: 1 },
   { id: "about", at: 1, ...DIP },
 
-  { id: "focus", at: 0.5, x: 0.47, y: -0.3, scale: 1.0, presence: 1 },
+  // Focus has cards in all four corners: the robot peeks up under the orbit.
+  { id: "focus", at: 0.5, x: 0, y: -0.6, scale: 0.95, presence: 1 },
   { id: "focus", at: 1, ...DIP },
 
   { id: "work", at: 0.5, x: -0.46, y: -0.34, scale: 1.14, presence: 1 },
@@ -85,3 +86,33 @@ export const ORBITS: readonly Orbit[] = [
   { axis: [-0.35, 0.5, 1], speed: 0.54, phase: 1.43, dir: 1, radius: 1.85 },
   { axis: [0.7, -0.6, 0.5], speed: 1.18, phase: 1.85, dir: -1, radius: 1.95 },
 ] as const;
+
+/** Robot bust that replaced the spiky globe (components/globe/robot-bust.tsx). */
+export const ROBOT_COLORS = {
+  shell: "#f1f4fa",
+  dark: "#262c3d",
+  screen: "#03050c",
+  rimLight: "#c5cde0",
+  rim: THEME.rim,
+  accent: THEME.hot,
+  // Above 1 so the bloom pass (threshold 0.95) makes them glow.
+  eye: [0.3, 0.8, 3.4] as [number, number, number],
+  glow: [0.3, 0.75, 2.8] as [number, number, number],
+} as const;
+
+export const ROBOT = {
+  /** Largest head turn toward the cursor, radians. */
+  maxYaw: 0.5,
+  maxPitch: 0.32,
+  /** How much of the head turn the torso follows. */
+  torsoFollow: 0.3,
+  /** Eye travel inside the visor, local units. */
+  eyeRangeX: 0.16,
+  eyeRangeY: 0.09,
+  /** Eye height on the face screen. */
+  eyeBaseY: 0.0,
+  lookStiffness: 6,
+  bobAmplitude: 0.06,
+  bobSpeed: 1.2,
+  blinkEvery: 4.2,
+} as const;

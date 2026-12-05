@@ -4,6 +4,7 @@ import { type FC } from "react";
 import { HeroText } from "@/components/portfolio/hero-text";
 import { HeroPortrait } from "@/components/portfolio/hero-portrait";
 import { ParallaxBackground } from "@/components/portfolio/parallax-background";
+import { HeroRobot } from "@/components/portfolio/hero-robot";
 import { useContent } from "@/components/i18n/locale-provider";
 
 export const Hero: FC = () => {
@@ -16,6 +17,7 @@ export const Hero: FC = () => {
       <HeroText />
       <ParallaxBackground />
       <HeroPortrait />
+      <HeroRobot />
 
       <a
         href="#about"

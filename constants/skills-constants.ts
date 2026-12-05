@@ -39,7 +39,7 @@ export const SKILL_GROUPS: SkillGroup[] = [
     title: "Hardware",
     items: [
       "AgileX Piper",
-      "UR3e",
+      "Cobots (UR3e, UR10)",
       "Jetson Orin",
       "ZED X",
       "RealSense",
@@ -77,6 +77,7 @@ export const SKILL_CHIPS = [
   "PPO",
   "PyTorch",
   "MoveIt 2",
+  "Cobots",
   "Nav2",
   "Gazebo",
   "Control barrier functions",

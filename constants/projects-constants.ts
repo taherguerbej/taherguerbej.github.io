@@ -45,26 +45,11 @@ export const MY_PROJECTS: Project[] = [
     gallery: [
       {
         type: "video",
-        src: "/media/mirmi/search-reach-episode.mp4",
-        poster: "/media/mirmi/search-reach-episode.jpg",
-        alt: "Simulated dual-arm robot: the camera arm searches a scene, comes back to a stored view of a red target, then the second arm reaches it. Left: outside view. Right: wrist camera.",
-        caption:
-          "Simulation (Isaac Sim): one full episode at 2× speed. The camera arm searches, returns to the best view it stored, checks the target again, then the other arm reaches it. Left: outside view. Right: wrist camera.",
-      },
-      {
-        type: "video",
         src: "/media/mirmi/active-search.mp4",
         poster: "/media/mirmi/active-search.jpg",
         alt: "Simulated dual-arm robot: a wrist camera searches for a red ball among leaves, then the second arm reaches it.",
         caption:
           "Simulation (Isaac Sim): the camera arm searches for the red target, then the other arm reaches it. Left: outside view. Right: wrist camera.",
-      },
-      {
-        type: "image",
-        src: "/media/mirmi/dual-piper-lab-bench.jpg",
-        alt: "The two black AgileX Piper arms side by side on a wooden bench inside the netted MIRMI lab cage, next to a potted plant and a MIRMI poster.",
-        caption:
-          "Real robots: the dual-Piper rig on its bench at MIRMI, next to the plant used as the leafy scene.",
       },
       {
         type: "video",
@@ -76,26 +61,18 @@ export const MY_PROJECTS: Project[] = [
       },
       {
         type: "video",
-        src: "/media/mirmi/hidden-target-reach.mp4",
-        poster: "/media/mirmi/hidden-target-reach.jpg",
-        alt: "Simulated search where the target is hidden behind leaves, found by the camera arm and reached by the other arm.",
-        caption:
-          "Simulation (Isaac Sim): the target is hidden behind leaves; the camera arm finds it and the other arm reaches it.",
-      },
-      {
-        type: "image",
-        src: "/media/mirmi/perception-wrist-search-steps.jpg",
-        alt: "Four wrist-camera views in simulation: a red target partly hidden by a green leaf, the view fully blocked, the camera returning to its best view, and the target found.",
-        caption:
-          "Simulation, wrist camera: (1) target partly hidden by a leaf, (2) view fully blocked while searching, (3) returning to the best view, (4) target found and confirmed.",
-      },
-      {
-        type: "video",
         src: "/media/mirmi/isaaclab-parallel-envs.mp4",
         poster: "/media/mirmi/isaaclab-parallel-envs.jpg",
         alt: "Many copies of the same simulated dual-arm scene on a grey grid floor; in each one the white arms move toward their own target, marked by small coloured axes.",
         caption:
           "Simulation (Isaac Lab): many copies of the scene run at once, as in PPO training (4,096 in parallel on one laptop GPU). Shown here: the trained reach policy, each copy with its own random target.",
+      },
+      {
+        type: "image",
+        src: "/media/mirmi/dual-piper-lab-bench.jpg",
+        alt: "The two black AgileX Piper arms side by side on a wooden bench inside the netted MIRMI lab cage, next to a potted plant and a MIRMI poster.",
+        caption:
+          "Real robots: the dual-Piper rig on its bench at MIRMI, next to the plant used as the leafy scene.",
       },
     ],
     subprojects: [
@@ -119,22 +96,6 @@ export const MY_PROJECTS: Project[] = [
           caption:
             "Simulation (PyBullet), real speed: both sides get the same sinusoidal commands with random phases, swinging the arms toward each other. Filter off (left): the arms hit each other, 3.3 s of contact in 16 s, touching links in red. Filter on (right): no contact, and the arms always stay at least 3 cm apart.",
         },
-        gallery: [
-          {
-            type: "image",
-            src: "/media/mirmi/oscbf-collision-spheres.jpg",
-            alt: "Left: one Piper arm covered in red collision spheres. Right: two Piper arms, one with blue and one with red spheres, reaching toward each other.",
-            caption:
-              "Simulation: the collision model. Left: spheres on every link of one arm. Right: both arms; every pair of spheres between the arms is a barrier.",
-          },
-          {
-            type: "image",
-            src: "/media/mirmi/oscbf-output-modes.jpg",
-            alt: "Two rows of three simulation frames: a Piper arm moves its gripper along a dashed line past a red obstacle; in the top row the gripper leaves the line, in the bottom row it stays on it.",
-            caption:
-              "Simulation: the same barriers with two objectives. Top: closest joint velocities; the gripper is pushed 12.6 cm off its line, then comes back. Bottom: closest gripper motion; the gripper stays on its line and the joints take other values.",
-          },
-        ],
         credit:
           "Built on the open-source OSCBF and CBFpy libraries by Daniel Morton and Marco Pavone (Stanford ASL, MIT licence). My part: the Piper and dual-arm models, the constraints and the deployment.",
       },
@@ -151,36 +112,12 @@ export const MY_PROJECTS: Project[] = [
         ],
         media: {
           type: "video",
-          src: "/media/mirmi/perception-true-vs-estimate.mp4",
-          poster: "/media/mirmi/perception-true-vs-estimate.jpg",
-          alt: "Grid of simulation views with moving red targets: the top row uses the true target direction, the bottom row the perception network's estimate; each pair shows the wrist camera and an outside view.",
+          src: "/media/mirmi/hidden-target-reach.mp4",
+          poster: "/media/mirmi/hidden-target-reach.jpg",
+          alt: "Simulated search where the target is hidden behind leaves: the camera arm looks around until the network finds the red ball, then the other arm reaches it. Outside view on the left, wrist camera on the right, with the network's estimate next to the true position.",
           caption:
-            "Simulation (Isaac Sim), moving targets: the search policy driven by the true target direction (top row) and by the perception network's estimate (bottom row). Each pair: wrist camera and outside view.",
+            "Simulation (Isaac Sim), 2× speed: the target is hidden behind leaves. The camera arm searches until the network finds it (cyan cross = network's estimate, yellow ring = true position), then the other arm reaches it.",
         },
-        gallery: [
-          {
-            type: "image",
-            src: "/media/mirmi/perception-scene-and-wrist.jpg",
-            wide: true,
-            alt: "Left: two white simulated arms, one holding a camera near a red ball behind a green leaf disc. Right: the wrist camera's view of the red ball, partly hidden by the green leaf, with a small detection marker on it.",
-            caption:
-              "Simulation (Isaac Sim): an active-perception scene. Left: the two arms from outside. Right: the wrist camera's view, with a leaf (green) partly hiding the target (red).",
-          },
-          {
-            type: "image",
-            src: "/media/mirmi/perception-wrist-depth.jpg",
-            alt: "Depth image from the simulated wrist camera: five spheres shown in red and yellow by distance, the gripper in blue at the bottom right, and black background where there is no depth return.",
-            caption:
-              "Simulation, wrist camera depth: spheres placed at known positions, coloured by distance in metres (black = no return); the gripper appears at the bottom right. The network reads the target's range from this image.",
-          },
-          {
-            type: "image",
-            src: "/media/mirmi/perception-claim-withhold.jpg",
-            alt: "Four small wrist-camera images with the predicted keypoint: a clear red target (claimed), a target partly hidden behind a leaf (withheld), a hidden target (withheld), and a target among leaves (claimed).",
-            caption:
-              "Simulation, network output (yellow cross = predicted keypoint): it claims the target when it is clear or seen between leaves, and withholds it when it is partly or fully hidden.",
-          },
-        ],
       },
     ],
     credits: [
@@ -267,7 +204,7 @@ export const MY_PROJECTS: Project[] = [
   },
   {
     id: 2,
-    title: "Vision-Guided Shoe Inspection with a UR3e",
+    title: "REMAIN Project: Vision-Guided Shoe Inspection with a UR3e",
     category: "Group project · REMAIN (Interreg Sudoe)",
     period: "2025 - 2026",
     team: "Team of 8 students",

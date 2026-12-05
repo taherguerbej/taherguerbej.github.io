@@ -26,6 +26,8 @@ export interface UiStrings {
   seeProjects: string;
   scroll: string;
   scrollDown: string;
+  /** Speech bubble of the background robot at the end of the page. */
+  robotThanks: string;
   loading: string;
   loaderTagline: string;
   about: {
@@ -39,11 +41,20 @@ export interface UiStrings {
   };
   focus: {
     eyebrow: string;
+    /** Rendered accent first: "AI" (gradient), then the lead. */
     title: HeadingText;
-    hint: [string, string];
-    card: string;
+    intro: string;
     appliedIn: string;
-    covers: string;
+    explore: string;
+    close: string;
+    /** Card under the orbit; its text is blurred until revealed. */
+    secret: {
+      eyebrow: string;
+      title: string;
+      text: string;
+      traits: string[];
+      reveal: string;
+    };
   };
   projects: {
     eyebrow: string;
