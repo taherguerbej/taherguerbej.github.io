@@ -10,12 +10,13 @@ import { type Project } from "@/types/portfolio-types";
  * English objects, so a new clip only needs adding in one place.
  */
 
-const [MIRMI, REMAIN, RL, PFR] = MY_PROJECTS;
+const [MIRMI, BOTTLE, REMAIN, RL, PFR] = MY_PROJECTS;
 
 /** Technical terms that get a French name in tags and skill lists. */
 const TERMS: Record<string, string> = {
   "Control barrier functions": "Fonctions barrières de contrôle",
   "Hand-eye calibration": "Calibration main-œil",
+  "Visual servoing (PBVS/IBVS)": "Asservissement visuel (PBVS/IBVS)",
   "Reinforcement learning (PPO, DQN)": "Apprentissage par renforcement (PPO, DQN)",
   "Deep learning": "Apprentissage profond",
   Kinematics: "Cinématique",
@@ -49,18 +50,24 @@ const projects: Project[] = [
     tags: MIRMI.tags.map(term),
     media: MIRMI.media && {
       ...MIRMI.media,
-      alt: "Robot à deux bras simulé : une caméra au poignet cherche une balle rouge parmi des feuilles, puis le second bras l'atteint.",
+      alt: "Deux bras robotiques AgileX Piper réels qui se déplacent parmi les feuilles d'une plante au laboratoire MIRMI, avec une petite cible jaune dans le feuillage.",
       caption:
-        "Simulation (Isaac Sim) : le bras caméra cherche la cible rouge, puis l'autre bras l'atteint. À gauche : vue extérieure. À droite : caméra au poignet.",
+        "Robots réels : les deux bras AgileX Piper du MIRMI travaillent parmi les feuilles d'une plante, avec une cible jaune dans le feuillage.",
     },
     gallery: [
       {
         ...MIRMI.gallery![0],
+        alt: "Robot à deux bras simulé : une caméra au poignet cherche une balle rouge parmi des feuilles, puis le second bras l'atteint.",
+        caption:
+          "Simulation (Isaac Sim) : le bras caméra cherche la cible rouge, puis l'autre bras l'atteint. À gauche : vue extérieure. À droite : caméra au poignet.",
+      },
+      {
+        ...MIRMI.gallery![1],
         alt: "Deux bras robotiques AgileX Piper sur une table, dans la cage du laboratoire MIRMI.",
         caption: "Robots réels : le banc à deux bras Piper du MIRMI.",
       },
       {
-        ...MIRMI.gallery![1],
+        ...MIRMI.gallery![2],
         alt: "Recherche simulée où la cible est cachée derrière des feuilles : le bras caméra la trouve, puis l'autre bras l'atteint.",
         caption:
           "Simulation (Isaac Sim) : la cible est cachée derrière des feuilles ; le bras caméra la trouve et l'autre bras l'atteint.",
@@ -89,6 +96,39 @@ const projects: Project[] = [
     ],
     credits: [
       "Filtre de sécurité construit sur OSCBF / CBFpy (D. Morton, M. Pavone, Stanford ASL).",
+    ],
+  },
+  {
+    ...BOTTLE,
+    title: "Ouverture de bouteille assistée par asservissement visuel avec un UR3e",
+    category: "Projet de groupe · SIGMA Clermont (Projet-3A)",
+    period: "Depuis oct. 2026",
+    team: "Équipe de 5 étudiants · coordinateur du projet",
+    description:
+      "Un UR3e équipé d'une caméra au poignet aidera une personne qui ne peut se servir que d'une main à ouvrir une bouteille : repérer la bouteille et son bouchon, les suivre par asservissement visuel, puis saisir et dévisser le bouchon.",
+    subDescription: [
+      "Coordination de l'équipe (réunions hebdomadaires, tableau des tâches, rapports d'étape aux professeurs) et maintenance du code commun.",
+      "Pipeline de perception commun sous ROS 2 avec une Intel RealSense D435 : détection ArUco à 60 Hz avec raffinement sous-pixel des coins, utilisée par les deux groupes d'asservissement.",
+      "Détecteur de bouchon hybride couleur-géométrie (régions HSV + ajustement d'ellipse sur le bord du bouchon) : 169 images de test correctes sur 175 (97 %), contre 157 (90 %) avec la couleur seule, et aucune fausse détection sur 59 images sans bouchon.",
+      "Estimation de pose 3D à partir du marqueur (PnP avec raffinement non linéaire) et évaluation de la robustesse, de la fréquence et de la latence.",
+      "Premiers essais d'asservissement PBVS en boucle fermée sur l'UR3e réel avec un cube ArUco : la caméra a atteint sa pose cible à 2 mm près, avec une vérification d'auto-collision MoveIt qui arrêtait le bras avant tout contact prévu.",
+      "Tableau de bord du projet (React, TypeScript) et outils pour l'équipe (visualiseur caméra avec les détections, réglage des couleurs, jumeau numérique sous RViz), améliorés à partir des retours des coéquipiers.",
+      "Suite : asservissement sur le bouchon lui-même, puis saisie et dévissage ; un détecteur de bouchon par apprentissage profond est en cours de développement, pour être comparé aux méthodes classiques sur les mêmes images de test.",
+    ],
+    tags: BOTTLE.tags.map(term),
+    media: BOTTLE.media && {
+      ...BOTTLE.media,
+      alt: "À gauche : bras UR3e réel au-dessus d'un damier pendant qu'une main déplace un cube ArUco. À droite : l'image de la caméra au poignet avec le marqueur détecté, le bras dans RViz et le panneau d'état de l'asservissement.",
+      caption:
+        "Robot réel : premiers essais PBVS. À gauche : l'UR3e suit le cube ArUco déplacé à la main. À droite : l'écran pendant un essai : image de la caméra au poignet avec le marqueur détecté (en haut), état du robot en direct dans RViz et état de l'asservissement (en bas). Les deux côtés ne sont pas synchronisés. Vitesse ×1,5.",
+    },
+    gallery: [
+      {
+        ...BOTTLE.gallery![0],
+        alt: "Vue de dessus d'un bouchon bleu dont le bord est ajusté par une ellipse cyan ; une trousse bleue et une souris bleue à côté sont rejetées.",
+        caption:
+          "Image réelle (D435) : le détecteur hybride choisit le bouchon (bord en cyan) et rejette les objets de la même couleur (trousse, souris).",
+      },
     ],
   },
   {
@@ -280,6 +320,14 @@ const RAW: SiteContent = {
   ],
   projects,
   otherProjects: [
+    {
+      title: "Navigation autonome avec Nav2",
+      context: "Projet de cours en groupe · simulation",
+      period: "2024 - 2025",
+      description:
+        "Un TurtleBot3 sous Gazebo : cartographie avec Cartographer, localisation avec AMCL, puis comparaison de planificateurs Nav2 (NavFn, SmacPlanner2D) et de contrôleurs (DWB, Regulated Pure Pursuit avant et après réglage, MPPI avec rotation shim et empreinte ajustée).",
+      tags: ["ROS 2", "Nav2", "Gazebo", "Cartographer", "AMCL", "TurtleBot3"],
+    },
     {
       title: "Navigation autonome d'un MiR100",
       context: "Projet académique",

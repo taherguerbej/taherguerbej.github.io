@@ -36,13 +36,21 @@ export const MY_PROJECTS: Project[] = [
     accent: "from-aqua/40 to-royal/10",
     media: {
       type: "video",
-      src: "/media/mirmi/active-search.mp4",
-      poster: "/media/mirmi/active-search.jpg",
-      alt: "Simulated dual-arm robot: a wrist camera searches for a red ball among leaves, then the second arm reaches it.",
+      src: "/media/mirmi/dual-piper-real.mp4",
+      poster: "/media/mirmi/dual-piper-real.jpg",
+      alt: "Two real AgileX Piper robot arms moving among the leaves of a plant in the MIRMI lab, with a small yellow target among the leaves.",
       caption:
-        "Simulation (Isaac Sim): the camera arm searches for the red target, then the other arm reaches it. Left: outside view. Right: wrist camera.",
+        "Real robots: the two AgileX Piper arms at MIRMI working among the leaves of a plant, with a yellow target among the leaves.",
     },
     gallery: [
+      {
+        type: "video",
+        src: "/media/mirmi/active-search.mp4",
+        poster: "/media/mirmi/active-search.jpg",
+        alt: "Simulated dual-arm robot: a wrist camera searches for a red ball among leaves, then the second arm reaches it.",
+        caption:
+          "Simulation (Isaac Sim): the camera arm searches for the red target, then the other arm reaches it. Left: outside view. Right: wrist camera.",
+      },
       {
         type: "image",
         src: "/media/mirmi/dual-piper-rig.jpg",
@@ -82,6 +90,53 @@ export const MY_PROJECTS: Project[] = [
     ],
     credits: [
       "Safety filter built on OSCBF / CBFpy (D. Morton, M. Pavone, Stanford ASL).",
+    ],
+  },
+  {
+    id: 5,
+    title: "Assistive Bottle Opening with Visual Servoing on a UR3e",
+    category: "Group project · SIGMA Clermont (Project-3A)",
+    period: "Since Oct 2026",
+    status: "Ongoing",
+    team: "Team of 5 students · project coordinator",
+    description:
+      "A UR3e with a camera on its wrist will help a person who can use only one hand to open a bottle: find the bottle and its cap, follow them with visual servoing, then grasp and unscrew the cap.",
+    subDescription: [
+      "Coordinating the team (weekly meetings, task board, step reports to the professors) and maintaining the shared codebase.",
+      "Built the shared perception pipeline in ROS 2 on an Intel RealSense D435: ArUco detection at 60 Hz with sub-pixel corner refinement, used by both servoing groups.",
+      "Built a hybrid colour-geometry cap detector (HSV regions + ellipse fitting on the cap rim): 169 of 175 test images correct (97%), against 157 (90%) with colour alone, and no false detection on 59 images without a cap.",
+      "Developed 3D pose estimation from the marker (PnP with nonlinear refinement) and benchmarked robustness, frame rate and latency.",
+      "Ran the first closed-loop PBVS trials on the real UR3e with an ArUco cube: the camera reached its target pose within 2 mm, with a MoveIt self-collision check that stopped the arm before any predicted contact.",
+      "Built a project dashboard (React, TypeScript) and tools for the team (camera viewer with detection overlays, colour tuner, RViz digital twin), improved after teammates' feedback.",
+      "Next: servoing on the bottle cap itself, then grasping and unscrewing; a deep-learning cap detector is in development, to be compared with the classical methods on the same test images.",
+    ],
+    tags: [
+      "ROS 2",
+      "Visual servoing (PBVS/IBVS)",
+      "OpenCV",
+      "RealSense D435",
+      "ArUco",
+      "PnP",
+      "MoveIt 2",
+      "UR3e",
+    ],
+    accent: "from-royal/40 to-aqua/10",
+    media: {
+      type: "video",
+      src: "/media/bottle/pbvs-combined.mp4",
+      poster: "/media/bottle/pbvs-combined.jpg",
+      alt: "Left: real UR3e arm above a checkerboard while a hand moves an ArUco cube. Right: the wrist-camera image with the detected marker, the arm in RViz and the servo status panel.",
+      caption:
+        "Real robot: first PBVS trials. Left: the UR3e follows the ArUco cube moved by hand. Right: screen during a trial: wrist-camera view with the detected marker (top), live robot state in RViz and servo status (bottom). The two sides are not synchronized. 1.5× speed.",
+    },
+    gallery: [
+      {
+        type: "image",
+        src: "/media/bottle/cap-detection-distractors.jpg",
+        alt: "Top view of a blue bottle cap with its rim fitted by a cyan ellipse; a blue pencil case and a blue mouse next to it are rejected.",
+        caption:
+          "Real camera image (D435): the hybrid detector picks the cap (cyan rim) and rejects same-colour objects (pencil case, mouse).",
+      },
     ],
   },
   {
@@ -236,6 +291,14 @@ export const MY_PROJECTS: Project[] = [
 
 /** Secondary collection. Descriptions are short until details are added. */
 export const OTHER_PROJECTS: OtherProject[] = [
+  {
+    title: "Autonomous Navigation with Nav2",
+    context: "Group course project · simulation",
+    period: "2024 - 2025",
+    description:
+      "A TurtleBot3 in Gazebo: mapping with Cartographer, localization with AMCL, then comparing Nav2 planners (NavFn, SmacPlanner2D) and controllers (DWB, Regulated Pure Pursuit before and after tuning, MPPI with a rotation shim and an adjusted footprint).",
+    tags: ["ROS 2", "Nav2", "Gazebo", "Cartographer", "AMCL", "TurtleBot3"],
+  },
   {
     title: "MiR100 Autonomous Navigation",
     context: "Academic project",
