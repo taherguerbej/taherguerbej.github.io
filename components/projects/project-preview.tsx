@@ -105,12 +105,14 @@ export const ProjectPreview: FC<ProjectPreviewProps> = ({
             <span aria-hidden>↗</span>
           </button>
 
-          <div
-            style={{ transform: "translateZ(50px)" }}
-            className={`${BADGE} pointer-events-none absolute bottom-4 left-5 max-w-[60%] truncate text-white/85`}
-          >
-            {project.period}
-          </div>
+          {project.period && (
+            <div
+              style={{ transform: "translateZ(50px)" }}
+              className={`${BADGE} pointer-events-none absolute bottom-4 left-5 max-w-[60%] truncate text-white/85`}
+            >
+              {project.period}
+            </div>
+          )}
 
           <div className="pointer-events-none absolute inset-0 rounded-3xl ring-1 ring-inset ring-white/10" />
         </motion.div>

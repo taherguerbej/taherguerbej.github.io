@@ -42,7 +42,7 @@ export const ProjectSummary: FC<ProjectSummaryProps> = ({
       {...reveal(0.05)}
       className="mt-4 flex flex-wrap items-center gap-2 text-xs text-neutral-400"
     >
-      <span>{project.period}</span>
+      {project.period && <span>{project.period}</span>}
       {project.status && (
         <span className="rounded-full border border-aqua/30 bg-aqua/10 px-2 py-0.5 text-aqua">
           {STATUS_LABELS[locale][project.status]}

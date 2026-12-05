@@ -62,6 +62,8 @@ export interface UiStrings {
     moreMedia: string;
     credits: string;
     close: string;
+    /** Label of a clickable project image that opens it full size. */
+    enlarge: string;
   };
   experience: { eyebrow: string; title: HeadingText };
   education: { eyebrow: string; title: HeadingText };

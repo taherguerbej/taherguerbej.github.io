@@ -155,6 +155,9 @@ const projects: Project[] = [
     gallery: [
       {
         ...REMAIN.gallery![0],
+        // The English page has a newer clip; French keeps this one for now.
+        src: "/media/remain/camera-viewpoints.mp4",
+        poster: "/media/remain/camera-viewpoints.jpg",
         alt: "UR3e simulé qui place sa caméra au poignet au-dessus d'une chaussure posée sur une table ; à côté, l'image de la caméra montre la chaussure vue de dessus.",
         caption:
           "Simulation (Gazebo) : l'UR3e amène sa caméra à un point de vue d'inspection au-dessus de la chaussure. À gauche : la scène. À droite : l'image de la caméra.",
@@ -194,7 +197,19 @@ const projects: Project[] = [
     ...RL,
     title: "Apprentissage par renforcement pour l'évitement d'obstacles",
     category: "Projet de cours · SIGMA Clermont",
+    period: "2025",
     team: "Avec Mohamed Ali Jomaa Ghouil",
+    // English-only images for now; the French page keeps the video alone.
+    gallery: undefined,
+    tags: [
+      "DQN",
+      "Double DQN",
+      "Policy Gradient",
+      "Actor-Critic",
+      "ROS 2",
+      "Gazebo",
+      "Python",
+    ],
     description:
       "Apprendre à un TurtleBot3 à éviter les obstacles à partir de ses mesures LiDAR, en comparant trois familles d'algorithmes d'apprentissage par renforcement sous ROS 2 et Gazebo.",
     subDescription: [
@@ -448,9 +463,11 @@ const RAW: SiteContent = {
       whoIAm: "Qui suis-je",
       portraitAlt: "Portrait de Taher Guerbej",
       bio: [
-        "Je suis élève ingénieur en dernière année, en **robotique et mécatronique**, dans le cadre d'un cursus de double diplôme entre l'ENISO (Tunisie) et SIGMA Clermont (France).",
-        "J'ai passé quatre mois au **MIRMI, TU Munich**, sur la perception active avec deux bras robotiques : un filtre de sécurité testé sur les robots réels, de l'apprentissage par renforcement en simulation et un module de vision appris.",
-        "Je recherche un **stage de fin d'études (PFE) de 6 mois** à partir du 15 mars 2027, en apprentissage robotique, manipulation ou perception.",
+        "Je suis élève ingénieur en dernière année (niveau master) en **robotique et mécatronique**, dans le cadre d'un double diplôme, et j'étudie actuellement à SIGMA Clermont.",
+        "Passionné par l'**IA physique et l'apprentissage robotique**, j'ai pour ambition de concevoir des systèmes robotiques intelligents, adaptables et fiables, en associant méthodes d'apprentissage, perception robotique et commande. Mon objectif est de faire le lien entre les avancées de l'intelligence artificielle et les applications robotiques concrètes, en particulier pour répondre à des problématiques d'automatisation industrielle difficiles à traiter avec la programmation robotique traditionnelle.",
+        "Mon expérience couvre l'apprentissage robotique, la perception active et la manipulation bimanuelle sécurisée, en combinant apprentissage par renforcement, perception RGB-D, simulation et expérimentations sur robots réels. J'ai également travaillé sur l'inspection industrielle guidée par vision, la navigation autonome, la planification de mouvement et la sécurité robotique.",
+        "Je travaille actuellement sur la manipulation robotique fondée sur la perception : vision par ordinateur, estimation de pose et asservissement visuel, appliqués à l'ouverture assistée de bouteilles avec un robot UR3e.",
+        "Je recherche un **stage de fin d'études de six mois** en IA physique, apprentissage robotique ou perception robotique, à partir du 15 mars 2027.",
       ],
       toolkit: "Boîte à outils",
     },
@@ -485,6 +502,7 @@ const RAW: SiteContent = {
       moreMedia: "Autres médias",
       credits: "Crédits :",
       close: "Fermer",
+      enlarge: "Agrandir l'image",
     },
     experience: {
       eyebrow: "Expérience",

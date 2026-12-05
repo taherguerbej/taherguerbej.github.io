@@ -176,11 +176,11 @@ export const MY_PROJECTS: Project[] = [
     gallery: [
       {
         type: "video",
-        src: "/media/remain/camera-viewpoints.mp4",
-        poster: "/media/remain/camera-viewpoints.jpg",
-        alt: "Simulated UR3e arm moving its wrist camera above a shoe on a table; next to it, the camera image showing the shoe from above.",
+        src: "/media/remain/shoe-inspection-sim.mp4",
+        poster: "/media/remain/shoe-inspection-sim.jpg",
+        alt: "Left: simulated UR3e arm on a table moving around a shoe. Right: the wrist camera image showing the shoe from changing angles.",
         caption:
-          "Simulation (Gazebo): the UR3e moves its camera to an inspection viewpoint above the shoe. Left: scene. Right: camera image.",
+          "Simulation (Gazebo): the UR3e moves its wrist camera from one viewpoint to the next around the shoe. Left: the scene (zoomed in). Right: the live camera image. 1.5× speed.",
       },
       {
         type: "image",
@@ -188,6 +188,20 @@ export const MY_PROJECTS: Project[] = [
         alt: "Side view of a damaged black shoe with the detected defect regions along the sole highlighted in blue.",
         caption:
           "Defect segmentation (U-Net, blue overlay) on a smartphone photo of a damaged shoe: offline validation of the detection node.",
+      },
+      {
+        type: "image",
+        src: "/media/remain/viewpoints-follow-shoe.jpg",
+        alt: "Four 3-D views of a box-shaped shoe model with five coloured cone markers around it; between views the shoe is shifted and rotated and the markers move with it.",
+        caption:
+          "Simulation: the five viewpoints are defined in the shoe's own frame, so they move and turn with it (here shifted by up to 0.2 m and rotated by 52°).",
+      },
+      {
+        type: "image",
+        src: "/media/remain/handeye-calibration.jpg",
+        alt: "Left: camera image of an ArUco marker on a cardboard box. Right: the easy_handeye2 calibration window with the Tsai-Lenz method selected and a computed translation.",
+        caption:
+          "Real robot: eye-in-hand calibration. Left: the wrist camera sees the ArUco marker. Right: easy_handeye2 solving with the Tsai-Lenz method.",
       },
     ],
     subprojects: [
@@ -199,7 +213,9 @@ export const MY_PROJECTS: Project[] = [
           "Eye-in-hand calibration with an ArUco marker and the Tsai-Lenz method (easy_handeye2). A first, physically impossible result was rejected and traced to wrong marker settings.",
           "Shoe localization from the depth image: table-plane estimate, object mask, contour filtering, then projection to a 3-D position and yaw.",
           "Five viewpoints on an elliptical dome around the shoe, with the camera turned to face it at each one; table, shoe and camera body registered as collision objects; RRT* planning at 15 % of maximum speed.",
+          "The camera orientation is computed at each viewpoint so it looks straight at the shoe, correcting for the camera's mounting offset of about 90° on the wrist.",
           "Result: 4 of 5 viewpoints photographed on the real robot (3 of 5 in simulation, limited by the arm's 500 mm reach).",
+          "Problems found and fixed on the real robot: a missing world-to-base_link transform, a self-collision caused by a missing touch link, and failed IK on the side poses, traced to the table sitting below the robot's mounting plane.",
           "Defect detection node: a U-Net segments damage and a CNN labels each region as hole or scratch. Reliable on smartphone photos; on robot images it drops because of viewpoint and lighting changes, so the next step is training on images from the robot's camera.",
         ],
         media: {
@@ -217,23 +233,26 @@ export const MY_PROJECTS: Project[] = [
     id: 3,
     title: "Reinforcement Learning for Obstacle Avoidance",
     category: "Course project · SIGMA Clermont",
-    period: "2025",
-    team: "With Mohamed Ali Jomaa Ghouil",
     description:
-      "Teaching a TurtleBot3 to avoid obstacles from its LiDAR readings, comparing three families of reinforcement-learning algorithms in ROS 2 and Gazebo.",
+      "Teaching a TurtleBot3 to avoid obstacles from its LiDAR readings alone, comparing three families of reinforcement-learning algorithms in ROS 2 and Gazebo.",
     subDescription: [
-      "Implemented and compared DQN, Policy Gradient and Actor-Critic on a TurtleBot3 in ROS 2 / Gazebo.",
-      "The robot observes 24 LiDAR readings and chooses between five motion commands.",
-      "Best results with Double DQN and a safety-override mechanism.",
+      "Wrapped the simulated TurtleBot3 Burger (ROS 2 Humble, Gazebo) in a custom Gymnasium environment: velocity commands, LiDAR and odometry topics, and simulation resets.",
+      "Designed the learning problem: 24 normalised LiDAR readings as the state, five discrete motion commands, and a reward for free motion with a penalty that grows near obstacles and on collision.",
+      "Implemented REINFORCE, DQN and Advantage Actor-Critic (A2C) in PyTorch and compared them under the same environment and reward.",
+      "Improved DQN over four versions: removed a reward-hacking behaviour (spinning in place) with reward shaping, moved to Double DQN with a deeper network and Huber loss, then added a LiDAR safety override that turns toward the more open side below 0.25 m.",
+      "Added Generalised Advantage Estimation to A2C, and made training more robust: a safe reset that never spawns the robot in collision, and checkpoints chosen on the moving-average reward.",
+      "Result: the final DQN led the evaluation, with about twice the average reward of REINFORCE (307 vs 155) and twice the survival time (244 vs 128 steps).",
+      "Limit: every evaluation episode still ended in a collision after 500 to 1,500 training episodes on a CPU; longer training and PPO or SAC are the next steps.",
     ],
     tags: [
-      "DQN",
-      "Double DQN",
-      "Policy Gradient",
-      "Actor-Critic",
+      "Reinforcement learning",
+      "DQN / Double DQN",
+      "REINFORCE",
+      "A2C",
+      "PyTorch",
+      "Gymnasium",
       "ROS 2",
       "Gazebo",
-      "Python",
     ],
     accent: "from-lavender/40 to-aqua/10",
     media: {
@@ -244,13 +263,27 @@ export const MY_PROJECTS: Project[] = [
       caption:
         "Simulation (Gazebo): the TurtleBot3 drives between the obstacles; the blue fan is its LiDAR scan.",
     },
+    gallery: [
+      {
+        type: "image",
+        src: "/media/rl/gazebo-arena.jpg",
+        alt: "Gazebo view of a hexagonal arena with green blocks at the corners and white cylinder obstacles; the robot's LiDAR rays fan out in blue.",
+        caption:
+          "Simulation (Gazebo): the training arena. White cylinders are the obstacles; the blue rays are the 360° LiDAR scan the agent learns from.",
+      },
+      {
+        type: "image",
+        src: "/media/rl/training-comparison.jpg",
+        alt: "Four plots of episode reward over 500 episodes for REINFORCE, DQN and Actor-Critic, and an overlay of their moving averages.",
+        caption:
+          "Simulation: training reward over 500 episodes for the first versions of REINFORCE, DQN and A2C, before the improvements described above; bottom right, their moving averages overlaid.",
+      },
+    ],
   },
   {
     id: 4,
     title: "Boundary Detection and Safety Control for a Mobile Robot",
     category: "PFR project · ROS 2 simulation",
-    period: "December 2025",
-    team: "With Mohamed Ali Jomaa Ghouil",
     description:
       "A mobile robot patrols a bounded area and must stop before holes and cliff-like edges, using LiDAR and odometry for safety supervision and SLAM for mapping.",
     subDescription: [

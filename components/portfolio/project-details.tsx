@@ -101,7 +101,7 @@ export const ProjectDetails: FC<ProjectDetailsProps> = ({
             {title}
           </h3>
           <div className="mt-2 flex flex-wrap items-center gap-2 text-xs text-neutral-400">
-            <span>{period}</span>
+            {period && <span>{period}</span>}
             {status && (
               <span className="rounded-full border border-aqua/30 bg-aqua/10 px-2 py-0.5 text-aqua">
                 {STATUS_LABELS[locale][status]}

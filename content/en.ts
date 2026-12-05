@@ -67,9 +67,11 @@ export const EN: SiteContent = {
       whoIAm: "Who I Am",
       portraitAlt: "Portrait of Taher Guerbej",
       bio: [
-        "I'm a final-year **Robotics and Mechatronics** engineering student in a double-degree programme between ENISO (Tunisia) and SIGMA Clermont (France).",
-        "I spent four months at **MIRMI, TU Munich**, working on active perception with two robot arms: a safety filter running on the real robots, reinforcement learning in simulation and a learned vision module.",
-        "I'm looking for a **6-month final-year internship (PFE)** from 15 March 2027 in robot learning, manipulation or perception.",
+        "I am a final-year Master's student in **Robotics and Mechatronics Engineering**, pursuing a double-degree program and currently studying at SIGMA Clermont.",
+        "I am passionate about **Physical AI and robot learning**, with the ambition of developing intelligent, adaptable and reliable robotic systems by combining learning-based approaches, robotic perception and control. My goal is to bridge advances in artificial intelligence with real-world robotic applications, particularly to solve industrial automation challenges that are difficult to address using traditional robotic programming approaches.",
+        "My experience includes robot learning, active perception and safe bimanual manipulation, combining reinforcement learning, RGB-D perception, simulation and real-world robotic experiments. I have also worked on vision-guided industrial inspection, autonomous navigation, motion planning and robotic safety.",
+        "I am currently working on perception-based robotic manipulation, exploring computer vision, pose estimation and visual servoing through an assistive bottle-opening application using a UR3e robot.",
+        "Seeking a **six-month final-year internship** in Physical AI, robot learning or robotic perception, starting on 15 March 2027.",
       ],
       toolkit: "Toolkit",
     },
@@ -101,6 +103,7 @@ export const EN: SiteContent = {
       moreMedia: "More media",
       credits: "Credits:",
       close: "Close",
+      enlarge: "View full size",
     },
     experience: {
       eyebrow: "Experience",

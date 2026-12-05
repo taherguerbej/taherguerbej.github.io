@@ -33,7 +33,8 @@ export interface Project {
   title: string;
   /** Small label above the title: where, and in what context. */
   category: string;
-  period: string;
+  /** Leave undefined to show no date. */
+  period?: string;
   /** Leave undefined rather than guess. */
   status?: "Completed" | "Ongoing";
   /** e.g. "Group project with …". */

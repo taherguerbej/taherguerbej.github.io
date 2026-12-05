@@ -7,12 +7,18 @@ export const HERO_ROLE = "Robotics & Mechatronics Engineering Student";
 export const HERO_LOCATION = "Clermont-Ferrand, France";
 
 export const HERO_TAGLINE =
-  "Exploring intelligent robotic systems through perception, planning and control.";
+  "Building intelligent robots that perceive, learn and interact with the physical world.";
 
 /** Badge above the name. Update it once the internship is found. */
-export const HERO_AVAILABILITY = "Open to a PFE internship · from March 2027";
+export const HERO_AVAILABILITY = "Open to a 6-month internship · March 2027";
 
-export const FLIP_WORDS = ["Perception", "Planning", "Control"];
+export const FLIP_WORDS = [
+  "Physical AI",
+  "Robot Learning",
+  "Robotic Perception",
+  "Robotic Manipulation",
+  "Safe Control",
+];
 
 /** Hand-written, taken from the CV. Update when facts change. */
 export const STATS: Stat[] = [
