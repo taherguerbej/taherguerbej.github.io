@@ -32,6 +32,7 @@ export const STATS: Stat[] = [
   // ETS certificate, 2 July 2025: Listening 435, Reading 400.
   {
     value: "835",
+    logo: "/logos/ets-toeic.png",
     label: "TOEIC Listening & Reading (out of 990): Listening 435, Reading 400",
     wide: true,
   },
@@ -47,8 +48,8 @@ export const JOURNEY: JourneyStop[] = [
   { city: "Munich", country: "Germany", label: "MIRMI, TUM · Research" },
   {
     city: "Next stop?",
-    country: "Unknown",
-    label: "PFE internship · from March 2027",
+    country: "Open to opportunities",
+    label: "Final-year robotics internship · March 2027",
     upcoming: true,
   },
 ];

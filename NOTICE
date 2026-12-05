@@ -17,6 +17,10 @@ Not covered by the MIT license:
 
 Third-party work referenced by the site:
 
+  * ETS TOEIC logo: ETS, used to identify the TOEIC score.
+    Source: https://cdn.bonsecours66.com/campus/images/Logos/TOEIC_logo.png
+    TOEIC and the logo are trademarks of ETS and are not covered by MIT.
+
   * The hero arm uses the kinematic chain of the AgileX Piper, taken from
     https://github.com/agilexrobotics/agx_arm_urdf (MIT, AgileX Robotics).
     If the Piper meshes are added (phase 2), keep this attribution.

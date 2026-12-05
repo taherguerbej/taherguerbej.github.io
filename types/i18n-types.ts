@@ -1,6 +1,7 @@
 import {
   type Experience,
   type FocusArea,
+  type FocusCategory,
   type JourneyStop,
   type OtherProject,
   type Project,
@@ -45,6 +46,7 @@ export interface UiStrings {
     title: HeadingText;
     intro: string;
     appliedIn: string;
+    categories: Record<FocusCategory, string>;
     explore: string;
     close: string;
     /** Card under the orbit; its text is blurred until revealed. */

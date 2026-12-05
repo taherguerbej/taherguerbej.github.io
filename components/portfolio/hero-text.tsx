@@ -76,14 +76,12 @@ export const HeroText: FC = () => {
         </p>
 
         <div className="reveal mt-6" style={delay(0.26)}>
-          {/* English: scales with the window so "Robotic Manipulation" stays
-              on one line and clear of the portrait, up to 72px (text-7xl).
-              French keeps its original sizes until its keywords change. */}
+          {/* Fit the longest phrase in each language beside the portrait. */}
           <FlipWords
             words={hero.flipWords}
             className={`font-black text-white/90 ${
               locale === "fr"
-                ? "text-6xl lg:text-7xl"
+                ? "whitespace-nowrap text-[clamp(2rem,4vw,3.75rem)]"
                 : "whitespace-nowrap text-[clamp(3rem,4.8vw,4.5rem)]"
             }`}
           />
@@ -132,10 +130,8 @@ export const HeroText: FC = () => {
           <FlipWords
             words={hero.flipWords}
             className={`font-black text-white/90 ${
-              // French: "Planification" is wider than a phone at text-5xl.
-              // English: one line on any phone, the widest keyword fits from 320px.
               locale === "fr"
-                ? "text-[clamp(2rem,10vw,3rem)]"
+                ? "whitespace-nowrap text-center text-[clamp(1.25rem,6.8vw,3rem)]"
                 : // Centred like the rest of the phone layout: the grid is as
                   // wide as the longest keyword, so shorter ones sat left.
                   "whitespace-nowrap text-center text-[clamp(1.5rem,8.2vw,3rem)]"

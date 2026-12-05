@@ -4,6 +4,7 @@ import { useEffect, useRef, type FC } from "react";
 import { motion } from "motion/react";
 import { useContent } from "@/components/i18n/locale-provider";
 import { type FocusDetailsModalProps } from "@/types/focus-types";
+import { FOCUS_CATEGORIES } from "@/types/portfolio-types";
 
 /**
  * Deep dive behind a Focus card: a lead line, then one block per technique.
@@ -12,29 +13,35 @@ import { type FocusDetailsModalProps } from "@/types/focus-types";
  */
 export const FocusDetailsModal: FC<FocusDetailsModalProps> = ({ area, onClose }) => {
   const { ui } = useContent();
+  const dialogRef = useRef<HTMLDialogElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
-    const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") onClose();
-    };
+    const dialog = dialogRef.current;
+    dialog?.showModal();
     const previous = document.body.style.overflow;
     document.body.style.overflow = "hidden";
-    window.addEventListener("keydown", onKey);
     closeRef.current?.focus();
     return () => {
+      dialog?.close();
       document.body.style.overflow = previous;
-      window.removeEventListener("keydown", onKey);
     };
-  }, [onClose]);
+  }, []);
+
+  const close = () => {
+    // Leave the browser's modal focus scope before restoring the opener.
+    dialogRef.current?.close();
+    onClose();
+  };
 
   return (
-    <div
-      role="dialog"
+    <dialog
+      ref={dialogRef}
       aria-modal="true"
       aria-labelledby="focus-details-title"
-      className="fixed inset-0 z-50 flex w-full justify-center overflow-y-auto bg-black/75 p-4 backdrop-blur-md md:items-start md:py-12"
-      onClick={onClose}
+      className="fixed inset-0 m-0 h-full max-h-none w-full max-w-none overflow-y-auto border-0 bg-black/75 p-4 text-white backdrop-blur-md backdrop:bg-transparent open:flex open:justify-center md:items-start md:py-12"
+      onCancel={(event) => { event.preventDefault(); close(); }}
+      onClick={(event) => { if (event.target === event.currentTarget) close(); }}
     >
       <motion.div
         onClick={(event) => event.stopPropagation()}
@@ -45,7 +52,7 @@ export const FocusDetailsModal: FC<FocusDetailsModalProps> = ({ area, onClose })
       >
         <button
           ref={closeRef}
-          onClick={onClose}
+          onClick={close}
           aria-label={ui.focus.close}
           className="absolute right-4 top-4 z-10 rounded-full bg-white/10 p-2 transition-colors hover:bg-white/20"
         >
@@ -53,8 +60,8 @@ export const FocusDetailsModal: FC<FocusDetailsModalProps> = ({ area, onClose })
           <img src="/assets/close.svg" className="h-5 w-5" alt="" />
         </button>
 
-        <div className="flex items-center gap-4 pr-12">
-          <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full border-2 border-aqua/70 text-aqua shadow-[0_0_24px_rgba(34,211,238,0.4)]">
+        <div className="flex items-center gap-4 pr-8 sm:pr-12">
+          <span className="hidden h-14 w-14 shrink-0 items-center justify-center rounded-full border-2 border-aqua/70 text-aqua shadow-[0_0_24px_rgba(34,211,238,0.4)] sm:flex">
             <svg
               viewBox="0 0 24 24"
               fill="none"
@@ -68,7 +75,7 @@ export const FocusDetailsModal: FC<FocusDetailsModalProps> = ({ area, onClose })
               <path d={area.icon} />
             </svg>
           </span>
-          <div>
+          <div className="min-w-0 break-words">
             <p className="text-[10px] uppercase tracking-[0.3em] text-aqua/80">{ui.focus.eyebrow}</p>
             <h3 id="focus-details-title" className="text-2xl font-bold text-white md:text-3xl">
               {area.title}
@@ -77,25 +84,27 @@ export const FocusDetailsModal: FC<FocusDetailsModalProps> = ({ area, onClose })
         </div>
         <p className="mt-5 text-base leading-relaxed text-neutral-300 md:text-lg">{area.details.lead}</p>
 
-        {/* Two flowing columns, so short blocks don't stretch to match tall ones. */}
-        <div className="mt-8 gap-5 md:columns-2">
-          {area.details.topics.map((topic) => (
-            <section
-              key={topic.title}
-              className="mb-5 break-inside-avoid rounded-2xl border border-aqua/15 bg-white/[0.03] p-5"
-            >
-              <h4 className="flex items-center gap-2 text-base font-semibold text-white">
-                <span className="h-1.5 w-1.5 rounded-full bg-aqua shadow-[0_0_10px_rgba(34,211,238,0.8)]" />
-                {topic.title}
+        <div className="mt-8 space-y-8">
+          {FOCUS_CATEGORIES.map((category) => (
+            <section key={category} aria-labelledby={`focus-${category}`}>
+              <h4 id={`focus-${category}`} className="mb-4 text-sm font-semibold text-aqua">
+                {ui.focus.categories[category]}
               </h4>
-              <ul className="mt-3 space-y-2.5">
-                {topic.points.map((point) => (
-                  <li key={point} className="flex gap-3 text-sm leading-relaxed text-neutral-300">
-                    <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-aqua/60" />
-                    <span>{point}</span>
-                  </li>
+              <div className="grid gap-4 md:grid-cols-2">
+                {area.details.topics.filter((topic) => topic.category === category).map((topic) => (
+                  <div key={topic.title} className="min-w-0 rounded-2xl border border-aqua/15 bg-white/[0.03] p-5 first:last:md:col-span-2">
+                    <h5 className="text-base font-semibold text-white">{topic.title}</h5>
+                    <ul className="mt-3 space-y-2.5">
+                      {topic.points.map((point) => (
+                        <li key={point} className="flex gap-3 text-sm leading-relaxed text-neutral-300">
+                          <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-aqua/60" />
+                          <span>{point}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
                 ))}
-              </ul>
+              </div>
             </section>
           ))}
         </div>
@@ -108,7 +117,7 @@ export const FocusDetailsModal: FC<FocusDetailsModalProps> = ({ area, onClose })
             <a
               key={place}
               href="#work"
-              onClick={onClose}
+              onClick={close}
               className="rounded-full border border-white/15 bg-white/[0.06] px-3 py-1 text-xs text-white/85 transition-colors hover:border-aqua/50 hover:text-white"
             >
               {place}
@@ -116,6 +125,6 @@ export const FocusDetailsModal: FC<FocusDetailsModalProps> = ({ area, onClose })
           ))}
         </div>
       </motion.div>
-    </div>
+    </dialog>
   );
 };

@@ -1,6 +1,7 @@
 import { MY_PROJECTS } from "@/constants/projects-constants";
 import { SKILL_CHIPS, SKILL_GROUPS } from "@/constants/skills-constants";
 import { FOCUS_AREAS } from "@/constants/focus-constants";
+import { FOCUS_DETAILS_FR } from "@/content/focus-fr";
 import { type SiteContent } from "@/types/i18n-types";
 import { type Project } from "@/types/portfolio-types";
 
@@ -41,6 +42,13 @@ const frLinks = (project: Project, labels: string[]) =>
   project.links?.map((link, index) => ({ ...link, label: labels[index] }));
 
 const REPORT_EN = "(PDF, en anglais)";
+
+const FOCUS_KEYWORDS_FR = [
+  ["PPO", "Isaac Lab", "DQN"],
+  ["RGB-D", "LiDAR", "Fusion de capteurs", "Calibration main-œil"],
+  ["Fonctions barrières de contrôle", "Asservissement visuel", "Évitement des collisions"],
+  ["Conception modulaire", "MoveIt 2", "Nav2", "ROS 2"],
+];
 
 const projects: Project[] = [
   {
@@ -353,6 +361,8 @@ const projects: Project[] = [
 const FOCUS_TEXT = [
   {
     title: "Apprentissage robotique",
+    keywords: FOCUS_KEYWORDS_FR[0],
+    details: FOCUS_DETAILS_FR[0],
     description:
       "Entraîner des comportements de robots par apprentissage par renforcement en simulation, et comprendre pourquoi une politique de commande échoue avant de lui faire confiance.",
     bullets: [
@@ -364,6 +374,8 @@ const FOCUS_TEXT = [
   },
   {
     title: "Perception",
+    keywords: FOCUS_KEYWORDS_FR[1],
+    details: FOCUS_DETAILS_FR[1],
     description:
       "Transformer les images d'une caméra en positions qu'un robot peut exploiter, des modules de vision appris aux capteurs de profondeur calibrés.",
     bullets: [
@@ -375,6 +387,8 @@ const FOCUS_TEXT = [
   },
   {
     title: "Commande sécurisée",
+    keywords: FOCUS_KEYWORDS_FR[2],
+    details: FOCUS_DETAILS_FR[2],
     description:
       "Garder les robots dans des limites sûres pendant qu'une politique de commande ou un opérateur les pilote, avec un filtre qui ne modifie les commandes que si nécessaire.",
     bullets: [
@@ -386,6 +400,8 @@ const FOCUS_TEXT = [
   },
   {
     title: "Planification et intégration",
+    keywords: FOCUS_KEYWORDS_FR[3],
+    details: FOCUS_DETAILS_FR[3],
     description:
       "Relier perception, planification et matériel en un seul système ROS 2 qui fonctionne, d'abord en simulation, puis sur le robot.",
     bullets: [
@@ -403,9 +419,15 @@ const RAW: SiteContent = {
     role: "Élève ingénieur en robotique et mécatronique",
     location: "Clermont-Ferrand, France",
     tagline:
-      "J'explore les systèmes robotiques intelligents par la perception, la planification et la commande.",
-    availability: "Disponible pour un PFE · dès mars 2027",
-    flipWords: ["Perception", "Planification", "Commande"],
+      "Je conçois des robots intelligents qui perçoivent, apprennent et interagissent avec le monde physique.",
+    availability: "À la recherche d'un stage de 6 mois · mars 2027",
+    flipWords: [
+      "IA physique",
+      "Apprentissage robotique",
+      "Perception robotique",
+      "Manipulation robotique",
+      "Commande sûre",
+    ],
   },
   stats: [
     { value: "2", label: "Écoles d'ingénieurs (double diplôme)" },
@@ -416,6 +438,7 @@ const RAW: SiteContent = {
     { value: "8/175", label: "Rang au semestre 8 à SIGMA Clermont" },
     {
       value: "835",
+      logo: "/logos/ets-toeic.png",
       label: "TOEIC Listening & Reading (sur 990) : compréhension orale 435, écrite 400",
       wide: true,
     },
@@ -430,8 +453,8 @@ const RAW: SiteContent = {
     { city: "Munich", country: "Allemagne", label: "MIRMI, TUM · Recherche" },
     {
       city: "Prochaine étape ?",
-      country: "Inconnue",
-      label: "Stage de PFE · dès mars 2027",
+      country: "Ouvert aux opportunités",
+      label: "Stage de fin d'études en robotique · mars 2027",
       upcoming: true,
     },
   ],
@@ -590,6 +613,12 @@ const RAW: SiteContent = {
       intro:
         "Concevoir avec passion des robots intelligents et fiables, en associant l'IA à la perception, la commande, la planification et l'intégration sur robots réels.",
       appliedIn: "Appliqué dans",
+      categories: {
+        experience: "Expérience pratique",
+        knowledge: "Connaissances techniques",
+        current: "Travaux en cours",
+        research: "Intérêts de recherche et perspectives",
+      },
       explore: "Explorer",
       close: "Fermer",
       secret: {

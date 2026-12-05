@@ -90,7 +90,11 @@ export interface Experience {
   url?: string;
 }
 
+export const FOCUS_CATEGORIES = ["experience", "knowledge", "current", "research"] as const;
+export type FocusCategory = (typeof FOCUS_CATEGORIES)[number];
+
 export interface FocusTopic {
+  category: FocusCategory;
   title: string;
   points: string[];
 }
@@ -131,6 +135,8 @@ export interface JourneyStop {
 export interface Stat {
   value: string;
   label: string;
+  /** Optional decorative logo; the label names the credential. */
+  logo?: string;
   /** Spans both columns of the About grid. */
   wide?: boolean;
 }

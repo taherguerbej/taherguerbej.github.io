@@ -82,6 +82,12 @@ export const EN: SiteContent = {
       intro:
         "Building intelligent, reliable robots with passion, by combining AI with perception, control, planning and real-world integration.",
       appliedIn: "Applied in",
+      categories: {
+        experience: "Hands-on experience",
+        knowledge: "Technical knowledge",
+        current: "Current work",
+        research: "Research interests & future directions",
+      },
       explore: "Explore",
       close: "Close",
       secret: {
