@@ -186,6 +186,10 @@ export const MY_PROJECTS: Project[] = [
     credits: [
       "Safety filter built on OSCBF / CBFpy (D. Morton, M. Pavone, Stanford ASL).",
     ],
+    links: [
+      { label: "Internship report (PDF)", href: "/reports/mirmi-internship-report.pdf" },
+      { label: "Code (GitHub)", href: "https://github.com/taherguerbej/Piper_framework" },
+    ],
   },
   {
     id: 5,
@@ -256,6 +260,9 @@ export const MY_PROJECTS: Project[] = [
         caption:
           "Real camera image (D435): the hybrid detector picks the cap (cyan rim) and rejects same-colour objects (pencil case, mouse).",
       },
+    ],
+    links: [
+      { label: "Team code (GitHub)", href: "https://github.com/mohamedalijomaaghouil/sigma-ur3e-group" },
     ],
   },
   {

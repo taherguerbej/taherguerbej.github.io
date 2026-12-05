@@ -104,6 +104,8 @@ const projects: Project[] = [
     credits: [
       "Filtre de sécurité construit sur OSCBF / CBFpy (D. Morton, M. Pavone, Stanford ASL).",
     ],
+    // Report and code links are on the English page only for now.
+    links: undefined,
   },
   {
     ...BOTTLE,
@@ -138,6 +140,8 @@ const projects: Project[] = [
           "Image réelle (D435) : le détecteur hybride choisit le bouchon (bord en cyan) et rejette les objets de la même couleur (trousse, souris).",
       },
     ],
+    // Code links are on the English page only for now.
+    links: undefined,
   },
   {
     ...REMAIN,
