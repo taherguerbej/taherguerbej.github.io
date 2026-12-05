@@ -167,6 +167,10 @@ const projects: Project[] = [
       },
       {
         ...REMAIN.gallery![1],
+        // The English page shows other report figures here; French keeps this one for now.
+        type: "image",
+        src: "/media/remain/defect-segmentation.jpg",
+        poster: undefined,
         alt: "Vue de côté d'une chaussure noire abîmée, avec les zones de défaut détectées le long de la semelle surlignées en bleu.",
         caption:
           "Segmentation des défauts (U-Net, en bleu) sur une photo de chaussure abîmée prise au smartphone : validation hors ligne du nœud de détection.",
@@ -185,8 +189,10 @@ const projects: Project[] = [
           "Résultat : 4 points de vue sur 5 photographiés sur le robot réel (3 sur 5 en simulation, à cause de la portée de 500 mm du bras).",
           "Nœud de détection des défauts : un U-Net segmente les dommages et un CNN classe chaque zone en trou ou en rayure. Fiable sur des photos prises au smartphone ; sur les images du robot, les résultats baissent à cause des changements de point de vue et d'éclairage, d'où l'étape suivante : l'entraîner sur des images de la caméra du robot.",
         ],
-        media: REMAIN.subprojects![0].media && {
-          ...REMAIN.subprojects![0].media,
+        // Removed from the English page; French keeps it for now.
+        media: {
+          type: "image",
+          src: "/media/remain/real-camera-viewpoints.jpg",
           alt: "Quatre photos d'une chaussure noire usée prises par la caméra du robot : vues de dessus, de face, de gauche et de l'arrière.",
           caption:
             "Robot réel : images prises par la caméra au poignet depuis quatre points de vue (dessus, face, gauche, arrière).",

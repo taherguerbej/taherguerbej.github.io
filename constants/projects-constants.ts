@@ -184,10 +184,10 @@ export const MY_PROJECTS: Project[] = [
       },
       {
         type: "image",
-        src: "/media/remain/defect-segmentation.jpg",
-        alt: "Side view of a damaged black shoe with the detected defect regions along the sole highlighted in blue.",
+        src: "/media/remain/sim-captured-viewpoints.jpg",
+        alt: "Three simulated camera images of a dark shoe: seen from the top, from the front left and from the right side.",
         caption:
-          "Defect segmentation (U-Net, blue overlay) on a smartphone photo of a damaged shoe: offline validation of the detection node.",
+          "Simulation (Gazebo): three of the five viewpoints reached and photographed by the wrist camera (top, front left, right side).",
       },
       {
         type: "image",
@@ -202,6 +202,20 @@ export const MY_PROJECTS: Project[] = [
         alt: "Left: camera image of an ArUco marker on a cardboard box. Right: the easy_handeye2 calibration window with the Tsai-Lenz method selected and a computed translation.",
         caption:
           "Real robot: eye-in-hand calibration. Left: the wrist camera sees the ArUco marker. Right: easy_handeye2 solving with the Tsai-Lenz method.",
+      },
+      {
+        type: "image",
+        src: "/media/remain/segmentation-front.jpg",
+        alt: "Front view of a worn black shoe on a box, with the damaged area along the front of the sole highlighted in blue.",
+        caption:
+          "Defect segmentation (U-Net, blue overlay), smartphone photo, front view: the damage along the sole is outlined cleanly.",
+      },
+      {
+        type: "image",
+        src: "/media/remain/segmentation-smartphone.jpg",
+        alt: "Side view of the worn black shoe in the lab, with the damaged sole highlighted in blue.",
+        caption:
+          "Smartphone photo, side view: the defective sole is segmented. On the robot camera's images the same model failed (different viewpoint and lighting).",
       },
     ],
     subprojects: [
@@ -218,13 +232,6 @@ export const MY_PROJECTS: Project[] = [
           "Problems found and fixed on the real robot: a missing world-to-base_link transform, a self-collision caused by a missing touch link, and failed IK on the side poses, traced to the table sitting below the robot's mounting plane.",
           "Defect detection node: a U-Net segments damage and a CNN labels each region as hole or scratch. Reliable on smartphone photos; on robot images it drops because of viewpoint and lighting changes, so the next step is training on images from the robot's camera.",
         ],
-        media: {
-          type: "image",
-          src: "/media/remain/real-camera-viewpoints.jpg",
-          alt: "Four photos of a worn black shoe taken by the robot's camera: top, front, left and back views.",
-          caption:
-            "Real robot: images captured by the wrist camera at four viewpoints (top, front, left, back).",
-        },
         credit: "Team result (8 students, Clermont-Auvergne INP SIGMA), April 2026 report.",
       },
     ],
