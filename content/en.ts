@@ -54,7 +54,7 @@ export const EN: SiteContent = {
     ],
     toggleMenu: "Toggle menu",
     switchLanguage: "Lire en français",
-    downloadCv: "Download CV",
+    downloadCv: "View Resume",
     viewProjects: "View Projects",
     seeProjects: "See projects",
     scroll: "Scroll",

@@ -37,9 +37,9 @@ export const ContactCvCard: FC = () => {
     </dl>
 
     <div className="mt-8 flex flex-wrap gap-3">
-      <a href={cv.url} download={cv.fileName} className="btn-primary">
+      <a href={cv.url} target="_blank" rel="noopener noreferrer" className="btn-primary">
         <span>{ui.downloadCv}</span>
-        <span aria-hidden>↓</span>
+        <span aria-hidden>↗</span>
       </a>
       <a href={`mailto:${CONTACT_EMAIL}`} className="btn-ghost">
         <span>{ui.contact.sendEmail}</span>

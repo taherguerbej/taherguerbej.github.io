@@ -9,14 +9,15 @@ export const CvButton: FC<CvButtonProps> = ({ onClick, full }) => {
   return (
   <a
     href={cv.url}
-    download={cv.fileName}
+    target="_blank"
+    rel="noopener noreferrer"
     onClick={onClick}
     className={`group relative inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] py-1.5 pl-4 pr-1.5 text-sm font-medium text-white backdrop-blur-md transition-colors hover:border-aqua/50 ${
       full ? "w-full justify-between" : ""
     }`}
   >
     <span>{ui.downloadCv}</span>
-    <span className="flex h-7 w-7 items-center justify-center rounded-full bg-white text-primary transition-transform duration-300 group-hover:translate-y-0.5">
+    <span className="flex h-7 w-7 items-center justify-center rounded-full bg-white text-primary transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5">
       <svg
         viewBox="0 0 24 24"
         fill="none"
@@ -27,8 +28,8 @@ export const CvButton: FC<CvButtonProps> = ({ onClick, full }) => {
         className="h-3.5 w-3.5"
         aria-hidden
       >
-        <path d="M12 5v14" />
-        <path d="M5 12l7 7 7-7" />
+        <path d="M7 17L17 7" />
+        <path d="M8 7h9v9" />
       </svg>
     </span>
   </a>

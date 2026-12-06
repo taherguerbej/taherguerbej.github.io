@@ -581,7 +581,7 @@ const RAW: SiteContent = {
     ],
     toggleMenu: "Ouvrir ou fermer le menu",
     switchLanguage: "Read in English",
-    downloadCv: "Télécharger le CV",
+    downloadCv: "Voir le CV",
     viewProjects: "Voir les projets",
     seeProjects: "Voir les projets",
     scroll: "Défiler",

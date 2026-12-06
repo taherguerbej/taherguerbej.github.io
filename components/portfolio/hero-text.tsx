@@ -99,9 +99,9 @@ export const HeroText: FC = () => {
             <span>{ui.viewProjects}</span>
             <span aria-hidden>→</span>
           </a>
-          <a href={cv.url} download={cv.fileName} className="btn-ghost">
+          <a href={cv.url} target="_blank" rel="noopener noreferrer" className="btn-ghost">
             <span>{ui.downloadCv}</span>
-            <span aria-hidden>↓</span>
+            <span aria-hidden>↗</span>
           </a>
           <SocialButtons />
         </div>
@@ -156,11 +156,12 @@ export const HeroText: FC = () => {
           </a>
           <a
             href={cv.url}
-            download={cv.fileName}
+            target="_blank"
+            rel="noopener noreferrer"
             className="btn-ghost w-full"
           >
             <span>{ui.downloadCv}</span>
-            <span aria-hidden>↓</span>
+            <span aria-hidden>↗</span>
           </a>
           <div className="grid w-full grid-cols-2 gap-3">
             <SocialButtons full />
