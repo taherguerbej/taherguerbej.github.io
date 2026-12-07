@@ -148,7 +148,7 @@ export const EN: SiteContent = {
         { label: "Start", value: AVAILABILITY.start },
         { label: "Duration", value: AVAILABILITY.duration },
         { label: "Interests", value: AVAILABILITY.interests },
-        { label: "Languages", value: "English, French (fluent) · German A2" },
+        { label: "Languages", value: "English, French (fluent) · German intermediate" },
       ],
       sendEmail: "Send an email",
     },

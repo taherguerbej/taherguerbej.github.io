@@ -66,7 +66,7 @@ export const SKILL_GROUPS: SkillGroup[] = [
 export const LANGUAGES = [
   { name: "English", level: "Fluent (TOEIC 835)" },
   { name: "French", level: "Fluent" },
-  { name: "German", level: "A2 (B1 course in progress)" },
+  { name: "German", level: "Intermediate" },
   { name: "Arabic", level: "Native" },
 ] as const;
 

@@ -563,7 +563,7 @@ const RAW: SiteContent = {
   languages: [
     { name: "Anglais", level: "Courant (TOEIC 835)" },
     { name: "Français", level: "Courant" },
-    { name: "Allemand", level: "A2 (cours de niveau B1 en cours)" },
+    { name: "Allemand", level: "Intermédiaire" },
     { name: "Arabe", level: "Langue maternelle" },
   ],
   cv: {
@@ -685,7 +685,7 @@ const RAW: SiteContent = {
           label: "Intérêts",
           value: "Apprentissage robotique, manipulation ou perception",
         },
-        { label: "Langues", value: "Français, anglais (courant) · allemand A2" },
+        { label: "Langues", value: "Français, anglais (courant) · allemand intermédiaire" },
       ],
       sendEmail: "Envoyer un e-mail",
     },
