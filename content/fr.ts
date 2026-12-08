@@ -421,6 +421,7 @@ const RAW: SiteContent = {
     tagline:
       "Je conçois des robots intelligents qui perçoivent, apprennent et interagissent avec le monde physique.",
     availability: "À la recherche d'un stage de 6 mois · mars 2027",
+    relocation: "Ouvert à la mobilité géographique",
     flipWords: [
       "IA physique",
       "Apprentissage robotique",

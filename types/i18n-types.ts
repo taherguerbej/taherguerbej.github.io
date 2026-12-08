@@ -108,6 +108,7 @@ export interface SiteContent {
     location: string;
     tagline: string;
     availability: string;
+    relocation: string;
     flipWords: string[];
   };
   stats: Stat[];

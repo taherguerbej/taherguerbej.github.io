@@ -30,6 +30,7 @@ export const EN: SiteContent = {
     location: HERO_LOCATION,
     tagline: HERO_TAGLINE,
     availability: HERO_AVAILABILITY,
+    relocation: "Open to relocation",
     flipWords: FLIP_WORDS,
   },
   stats: STATS,

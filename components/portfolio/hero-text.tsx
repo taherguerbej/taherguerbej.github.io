@@ -13,8 +13,13 @@ const AvailabilityBadge: FC<{ compact?: boolean }> = ({ compact }) => {
   const { hero } = useContent();
   return (
   <div
-    className={`reveal inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] backdrop-blur-md px-3 py-1.5 ${
-      compact ? "self-center" : "self-start mb-6"
+    className={`flex flex-col gap-2 ${
+      compact ? "items-center self-center" : "items-start self-start mb-6"
+    }`}
+  >
+  <div
+    className={`reveal inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] backdrop-blur-md ${
+      compact ? "px-3 py-1.5" : "px-4 py-2"
     }`}
     style={delay(0.05)}
   >
@@ -24,11 +29,34 @@ const AvailabilityBadge: FC<{ compact?: boolean }> = ({ compact }) => {
     </span>
     <span
       className={`${
-        compact ? "text-[10px]" : "text-xs"
-      } tracking-[0.25em] uppercase text-neutral-300`}
+        compact ? "text-[10px] text-neutral-300" : "text-sm text-neutral-200"
+      } tracking-[0.25em] uppercase`}
     >
       {hero.availability}
     </span>
+  </div>
+  {/* Second line under the pill, lined up with its text on desktop. */}
+  <span
+    className={`reveal inline-flex items-center gap-1.5 ${
+      compact ? "text-[10px]" : "pl-3.5 text-xs"
+    } font-medium tracking-[0.25em] uppercase text-neutral-100`}
+    style={delay(0.08)}
+  >
+    {/* Globe, under the badge's green dot. */}
+    <svg
+      aria-hidden
+      viewBox="0 0 24 24"
+      className="h-3 w-3 shrink-0 text-mint"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={2}
+      strokeLinecap="round"
+    >
+      <circle cx="12" cy="12" r="10" />
+      <path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20" />
+    </svg>
+    {hero.relocation}
+  </span>
   </div>
   );
 };
